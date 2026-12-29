@@ -9,14 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f6f4f2;
-      --surface: #ffffff;
-      --ink: #111114;
-      --muted: #555562;
-      --crimson: #d91b2b;
-      --crimson-deep: #8c0c18;
-      --gold: #f5b700;
-      --line: #e2dfe6;
+      --bg: #0b0b0e;
+      --surface: #14141a;
+      --card: #1b1b23;
+      --ink: #ffffff;
+      --muted: #c2c0ca;
+      --crimson: #e11d2e;
+      --crimson-deep: #7f0d18;
+      --yellow: #f5b700;
+      --line: #2d2d3a;
       --font-display: "Bangers", system-ui, sans-serif;
       --font-heading: "Space Grotesk", system-ui, sans-serif;
       --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -25,39 +26,40 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 12% 0%, rgba(217, 27, 43, 0.1), transparent 36%),
-        radial-gradient(circle at 92% 8%, rgba(17, 17, 20, 0.08), transparent 34%),
-        var(--paper);
+        radial-gradient(circle at 14% 0%, rgba(225, 29, 46, 0.24), transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(245, 183, 0, 0.14), transparent 38%),
+        var(--bg);
       color: var(--ink);
       padding: 16px 14px 48px;
     }
     .shell { max-width: 1020px; margin: 0 auto; }
 
-    /* Topbar editorial inspired by reference */
+    /* Topbar editorial dark */
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-      padding: 8px 14px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(17, 17, 20, 0.05);
+      padding: 8px 14px; margin-bottom: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
     .brand-mark { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       width: 34px; height: 34px; border-radius: 999px;
-      background: var(--ink); color: #fff; display: grid; place-items: center;
+      background: var(--crimson); color: #ffffff; display: grid; place-items: center;
       font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 1px;
+      border: 1px solid var(--yellow);
     }
-    .brand-title { font-family: var(--font-heading); font-weight: 700; font-size: 0.94rem; }
+    .brand-title { font-family: var(--font-heading); font-weight: 700; font-size: 0.94rem; color: #ffffff; }
     .nav-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .nav-pill {
       border: 1px solid transparent; background: transparent; color: var(--muted);
       font-family: var(--font-heading); font-weight: 700; font-size: 0.88rem;
       padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: 0.18s ease;
     }
-    .nav-pill:hover { color: var(--ink); background: var(--paper); }
+    .nav-pill:hover { color: #ffffff; background: var(--card); }
     .nav-pill.active {
-      background: var(--ink); color: #fff; border-color: var(--ink);
+      background: var(--yellow); color: #0b0b0e; border-color: var(--yellow);
     }
     .cta-pill {
-      border: none; background: var(--crimson); color: #fff;
+      border: 1px solid var(--yellow); background: var(--crimson); color: #ffffff;
       font-family: var(--font-heading); font-weight: 700; font-size: 0.86rem;
       padding: 9px 16px; border-radius: 999px; cursor: pointer;
     }
@@ -65,77 +67,78 @@
 
     /* Hero banner card */
     .hero-card {
-      position: relative; background: var(--ink); border-radius: 24px; overflow: hidden;
-      border: 2px solid var(--ink); box-shadow: 0 18px 40px rgba(17, 17, 20, 0.14);
+      position: relative; background: var(--surface); border-radius: 24px; overflow: hidden;
+      border: 2px solid var(--yellow); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
       margin-bottom: 18px;
     }
     .banner-box {
       position: relative; width: 100%; aspect-ratio: 21 / 8; min-height: 180px; max-height: 360px;
-      background: linear-gradient(120deg, var(--ink) 0%, var(--crimson-deep) 55%, var(--crimson) 100%);
+      background: linear-gradient(120deg, #0b0b0e 0%, var(--crimson-deep) 55%, var(--crimson) 100%);
       display: flex; align-items: center; justify-content: center;
     }
     .banner-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .banner-box.broken img { display: none; }
     .banner-fallback {
       display: none; font-family: var(--font-display); font-size: clamp(2.2rem, 6vw, 3.6rem);
-      letter-spacing: 3px; color: #fff; text-shadow: 0 4px 0 var(--crimson); padding: 16px;
+      letter-spacing: 3px; color: #ffffff; text-shadow: 0 4px 0 var(--crimson); padding: 16px;
     }
     .banner-box.broken .banner-fallback { display: block; }
     .hero-overlay {
       display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      padding: 18px 22px 22px; background: linear-gradient(180deg, #111114 0%, #1d1014 100%); color: #fff;
+      padding: 18px 22px 22px; background: linear-gradient(180deg, #121218 0%, #24090d 100%); color: #ffffff;
+      border-top: 1px solid var(--line);
     }
     .hero-kicker {
-      display: inline-block; background: var(--crimson); color: #fff;
+      display: inline-block; background: var(--yellow); color: #0b0b0e;
       font-family: var(--font-heading); font-size: 0.74rem; font-weight: 700;
       letter-spacing: 1.4px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
       margin-bottom: 8px;
     }
-    .hero-quote { margin: 0; font-size: 0.96rem; color: #f4f2f5; max-width: 620px; }
+    .hero-quote { margin: 0; font-size: 0.96rem; color: #ffffff; max-width: 620px; }
     .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag-chip {
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff; font-family: var(--font-heading); font-size: 0.76rem; padding: 5px 10px; border-radius: 999px;
+      background: rgba(11, 11, 14, 0.72); border: 1px solid rgba(245, 183, 0, 0.45);
+      color: #ffffff; font-family: var(--font-heading); font-size: 0.76rem; padding: 5px 10px; border-radius: 999px;
     }
 
-    /* Hub grid (Artwork / Quick Search / Highlights like reference) */
+    /* Hub grid */
     .hub-grid {
       display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; margin-bottom: 18px;
     }
     @media (max-width: 820px) { .hub-grid { grid-template-columns: 1fr; } }
     .panel {
       background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-      padding: 18px; box-shadow: 0 8px 24px rgba(17, 17, 20, 0.04);
+      padding: 18px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
     .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .panel-title { margin: 0; font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .panel-title { margin: 0; font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--yellow); }
     .panel-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
 
     .adm-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .adm-tile {
-      background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
       padding: 12px; cursor: pointer; transition: 0.18s ease;
     }
-    .adm-tile:hover { border-color: var(--crimson); transform: translateY(-2px); }
-    .adm-role { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--crimson); }
-    .adm-fc { font-family: var(--font-heading); font-weight: 700; font-size: 0.94rem; margin: 2px 0; }
+    .adm-tile:hover { border-color: var(--yellow); transform: translateY(-2px); }
+    .adm-role { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--yellow); }
+    .adm-fc { font-family: var(--font-heading); font-weight: 700; font-size: 0.94rem; margin: 2px 0; color: #ffffff; }
     .adm-who { font-size: 0.8rem; color: var(--muted); }
 
     .search-stack { display: grid; gap: 8px; }
     .search-chip {
-      width: 100%; text-align: left; border: 1px solid var(--line); background: var(--paper);
-      color: var(--ink); border-radius: 999px; padding: 9px 14px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      width: 100%; text-align: left; border: 1px solid var(--line); background: var(--card);
+      color: #ffffff; border-radius: 999px; padding: 9px 14px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
     }
-    .search-chip:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .search-chip.hot { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .search-chip:hover { border-color: var(--yellow); color: var(--yellow); }
+    .search-chip.hot { background: var(--crimson); color: #ffffff; border-color: var(--crimson); }
 
     .lore-stack { display: grid; gap: 10px; }
     .lore-tile {
-      border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: 14px;
-      padding: 11px 13px; background: #fff; cursor: pointer;
+      border: 1px solid var(--line); border-left: 4px solid var(--yellow); border-radius: 14px;
+      padding: 11px 13px; background: var(--card); cursor: pointer;
     }
     .lore-tile.accent { border-left-color: var(--crimson); }
-    .lore-tile strong { display: block; font-family: var(--font-heading); font-size: 0.9rem; }
+    .lore-tile strong { display: block; font-family: var(--font-heading); font-size: 0.9rem; color: #ffffff; }
     .lore-tile span { font-size: 0.8rem; color: var(--muted); }
 
     section.tab-panel { display: none; }
@@ -144,13 +147,13 @@
 
     .sync-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
-      padding: 10px 14px; margin-bottom: 14px; font-size: 0.85rem; color: var(--ink);
+      background: var(--card); border: 1px solid rgba(245, 183, 0, 0.4); border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 14px; font-size: 0.85rem; color: var(--yellow);
     }
-    .sync-bar.ok { background: #eefaf2; border-color: #9be0b5; color: #166534; font-weight: 600; }
-    .sync-bar.error { background: #fff0f1; border-color: #f3a6ad; color: var(--crimson-deep); font-weight: 600; }
+    .sync-bar.ok { background: rgba(34, 197, 94, 0.12); border-color: rgba(74, 222, 128, 0.5); color: #86efac; font-weight: 600; }
+    .sync-bar.error { background: rgba(225, 29, 46, 0.16); border-color: rgba(225, 29, 46, 0.65); color: #fca5a5; font-weight: 600; }
     .sync-btn {
-      border: 1px solid var(--ink); background: var(--ink); color: #fff;
+      border: 1px solid var(--yellow); background: var(--bg); color: var(--yellow);
       border-radius: 999px; padding: 6px 12px; font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
 
@@ -159,73 +162,73 @@
     @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
     input, select {
       width: 100%; padding: 11px 14px; border-radius: 12px;
-      border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 0.92rem;
+      border: 1px solid var(--line); background: var(--bg); color: #ffffff; font-size: 0.92rem;
     }
-    input:focus, select:focus { outline: none; border-color: var(--crimson); background: #fff; }
+    input:focus, select:focus { outline: none; border-color: var(--yellow); background: var(--card); }
     .btn-primary {
-      width: 100%; padding: 13px; border-radius: 999px; border: none;
-      background: var(--crimson); color: #fff; font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      width: 100%; padding: 13px; border-radius: 999px; border: 1px solid var(--yellow);
+      background: var(--crimson); color: #ffffff; font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; cursor: pointer;
     }
     .btn-primary:hover { background: var(--crimson-deep); }
     .preview-wrap { display: flex; align-items: center; gap: 12px; }
-    #imagePreview { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; border: 2px solid var(--ink); display: none; }
+    #imagePreview { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; border: 2px solid var(--yellow); display: none; }
 
     .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .filters input { flex: 2; min-width: 200px; }
-    .filters select { flex: 1; min-width: 140px; }
+    .filters input { flex: 1; min-width: 220px; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
     .character-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
-      box-shadow: 0 8px 20px rgba(17, 17, 20, 0.05); transition: 0.2s ease;
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35); transition: 0.2s ease;
     }
-    .character-card:hover { transform: translateY(-4px); border-color: var(--ink); }
-    .card-img { position: relative; height: 228px; background: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .character-card:hover { transform: translateY(-4px); border-color: var(--yellow); }
+    .card-img { position: relative; height: 228px; background: var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .card-img img { width: 100%; height: 100%; object-fit: cover; }
-    .placeholder { font-family: var(--font-display); font-size: 3.4rem; color: #fff; }
+    .placeholder { font-family: var(--font-display); font-size: 3.4rem; color: var(--yellow); }
     .status-badge {
       position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px;
       font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-      background: var(--crimson); color: #fff;
+      background: var(--crimson); color: #ffffff; border: 1px solid rgba(245, 183, 0, 0.55);
     }
-    .status-badge.reservado { background: var(--gold); color: var(--ink); }
     .card-info { padding: 14px; }
-    .card-info h3 { margin: 0 0 6px; font-family: var(--font-heading); font-size: 1.05rem; cursor: pointer; }
+    .card-info h3 { margin: 0 0 6px; font-family: var(--font-heading); font-size: 1.05rem; color: #ffffff; cursor: pointer; }
     .card-info p { margin: 3px 0; font-size: 0.84rem; color: var(--muted); }
     .card-actions { display: flex; gap: 6px; margin-top: 12px; }
     .card-actions button {
       flex: 1; padding: 8px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--paper); color: var(--ink); font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      background: var(--bg); color: #ffffff; font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    .card-actions button.del { color: var(--crimson); }
+    .card-actions button:hover { border-color: var(--yellow); }
+    .card-actions button.del { color: #ff8a8a; }
 
-    h2.section-h2 { margin: 0 0 14px; font-family: var(--font-display); letter-spacing: 1.5px; font-size: 1.9rem; color: var(--ink); }
-    p.prose { margin: 0 0 13px; line-height: 1.68; color: #24242c; font-size: 0.96rem; }
+    h2.section-h2 { margin: 0 0 14px; font-family: var(--font-display); letter-spacing: 1.5px; font-size: 1.9rem; color: var(--yellow); }
+    p.prose { margin: 0 0 13px; line-height: 1.68; color: #e8e6ef; font-size: 0.96rem; }
+    p.prose strong { color: #ffffff; }
     .quote-box {
       margin-top: 16px; padding: 14px 16px; border-radius: 16px;
-      background: var(--ink); color: #fff; font-style: italic; font-weight: 600;
-      border-left: 5px solid var(--crimson);
+      background: var(--bg); color: #ffffff; font-style: italic; font-weight: 600;
+      border-left: 5px solid var(--yellow);
     }
     .rule-item {
-      background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--crimson);
+      background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--crimson);
       border-radius: 16px; padding: 14px 16px; margin-bottom: 10px;
     }
-    .rule-item h3 { margin: 0 0 6px; font-family: var(--font-heading); font-size: 0.98rem; color: var(--ink); }
-    .rule-item p { margin: 0; font-size: 0.92rem; line-height: 1.58; color: #2b2b35; }
+    .rule-item h3 { margin: 0 0 6px; font-family: var(--font-heading); font-size: 0.98rem; color: var(--yellow); }
+    .rule-item p { margin: 0; font-size: 0.92rem; line-height: 1.58; color: #e4e2ec; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(17, 17, 20, 0.72);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 420px; background: var(--surface); border-radius: 22px; overflow: hidden; border: 2px solid var(--ink); }
+    .modal-card { width: 100%; max-width: 420px; background: var(--surface); border-radius: 22px; overflow: hidden; border: 2px solid var(--yellow); }
     .modal-card img { width: 100%; max-height: 320px; object-fit: cover; display: block; }
     .modal-body { padding: 18px; }
-    .modal-body h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.8rem; color: var(--crimson); }
+    .modal-body h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.8rem; color: var(--yellow); }
     .modal-body p { margin: 4px 0; color: var(--muted); font-size: 0.92rem; }
     .modal-close {
-      margin-top: 14px; width: 100%; padding: 11px; border: none; border-radius: 999px;
-      background: var(--ink); color: #fff; font-family: var(--font-heading); font-weight: 700; cursor: pointer;
+      margin-top: 14px; width: 100%; padding: 11px; border: 1px solid var(--yellow); border-radius: 999px;
+      background: var(--crimson); color: #ffffff; font-family: var(--font-heading); font-weight: 700; cursor: pointer;
     }
   </style>
 </head>
@@ -241,7 +244,7 @@
         <button type="button" class="nav-pill" data-tab="enredo" onclick="switchTab('enredo')">Enredo</button>
         <button type="button" class="nav-pill" data-tab="regras" onclick="switchTab('regras')">Regras</button>
       </div>
-      <button type="button" class="cta-pill" onclick="jumpToForm()">Reservar FC</button>
+      <button type="button" class="cta-pill" onclick="jumpToForm()">Cadastrar FC</button>
     </nav>
 
     <header class="hero-card">
@@ -302,10 +305,10 @@
             <span class="panel-sub">Filtros</span>
           </div>
           <div class="search-stack">
-            <button type="button" class="search-chip hot" onclick="quickFilter('', 'Ocupado')">Ocupados no multiverso</button>
-            <button type="button" class="search-chip" onclick="quickFilter('', 'Reservado')">Reservados agora</button>
-            <button type="button" class="search-chip" onclick="quickFilter('ADM', 'Todos')">Ver apenas ADMs</button>
-            <button type="button" class="search-chip" onclick="quickFilter('', 'Todos')">Limpar filtros</button>
+            <button type="button" class="search-chip hot" onclick="quickFilter('Herói')">Heróis / Descendentes</button>
+            <button type="button" class="search-chip" onclick="quickFilter('Vilão')">Vilões</button>
+            <button type="button" class="search-chip" onclick="quickFilter('ADM')">Ver apenas ADMs</button>
+            <button type="button" class="search-chip" onclick="quickFilter('')">Mostrar todos</button>
           </div>
         </div>
 
@@ -332,7 +335,7 @@
           <span id="syncText">Conectando ao banco compartilhado...</span>
           <button type="button" id="retrySyncBtn" class="sync-btn">Reconectar</button>
         </div>
-        <h2 class="section-h2" id="formTitle">Cadastrar / Reservar Personagem</h2>
+        <h2 class="section-h2" id="formTitle">Cadastrar Personagem</h2>
         <form id="charForm">
           <input type="hidden" id="charId" />
           <input type="hidden" id="charImageData" />
@@ -350,15 +353,11 @@
             </select>
           </div>
           <div class="row">
-            <select id="charStatus">
-              <option value="Ocupado">Ocupado</option>
-              <option value="Reservado">Reservado</option>
-            </select>
             <input type="file" id="charImageFile" accept="image/*" />
+            <input type="url" id="charImageUrl" placeholder="Ou cole o link (URL) da imagem aqui" />
           </div>
           <div class="preview-wrap">
             <img id="imagePreview" alt="Pré-visualização" />
-            <input type="url" id="charImageUrl" placeholder="Ou cole o link (URL) da imagem aqui" />
           </div>
           <button type="submit" id="submitBtn" class="btn-primary">Salvar Personagem</button>
         </form>
@@ -370,11 +369,6 @@
         </div>
         <div class="filters">
           <input type="text" id="searchInput" placeholder="Buscar por nome, faceclaim, categoria ou @..." />
-          <select id="statusFilter">
-            <option value="Todos">Todos os status</option>
-            <option value="Ocupado">Ocupado</option>
-            <option value="Reservado">Reservado</option>
-          </select>
         </div>
         <div id="characterList" class="grid"></div>
       </div>
@@ -442,10 +436,9 @@
       const box = document.getElementById('cadastroBox');
       if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    function quickFilter(term, status) {
+    function quickFilter(term) {
       switchTab('faceclaims');
       document.getElementById('searchInput').value = term;
-      document.getElementById('statusFilter').value = status;
       document.getElementById('searchInput').dispatchEvent(new Event('input'));
     }
     function closeCharModal() { document.getElementById('charModal').classList.remove('open'); }
@@ -552,15 +545,15 @@
       const id = existingId || ('char-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
       const name = document.getElementById('charName').value.trim(), faceclaim = document.getElementById('charFaceclaim').value.trim();
       const player = document.getElementById('charPlayer').value.trim(), category = document.getElementById('charCategory').value;
-      const status = document.getElementById('charStatus').value, image = document.getElementById('charImageData').value;
-      if (isFaceclaimTaken(faceclaim, existingId)) { alert(`O faceclaim "${faceclaim}" já está ocupado ou reservado!`); return; }
+      const status = 'Ocupado', image = document.getElementById('charImageData').value;
+      if (isFaceclaimTaken(faceclaim, existingId)) { alert(`O faceclaim "${faceclaim}" já está ocupado!`); return; }
       submitBtn.disabled = true; submitBtn.textContent = 'Salvando...';
       try {
         await setDoc(doc(colRef, id), { id, name, faceclaim, player, category, status, image });
         event.target.reset(); document.getElementById('charId').value = ''; document.getElementById('charImageData').value = '';
-        document.getElementById('imagePreview').style.display = 'none'; document.getElementById('formTitle').textContent = 'Cadastrar / Reservar Personagem';
-        document.getElementById('searchInput').value = ''; document.getElementById('statusFilter').value = 'Todos';
-        setSyncMessage(`Salvo no Firebase: ${name} (${status}).`, 'ok');
+        document.getElementById('imagePreview').style.display = 'none'; document.getElementById('formTitle').textContent = 'Cadastrar Personagem';
+        document.getElementById('searchInput').value = '';
+        setSyncMessage(`Salvo no Firebase: ${name} (Ocupado).`, 'ok');
       } catch (err) { const msg = explainFirestoreError(err); setSyncMessage(msg, 'error'); alert(msg); }
       finally { submitBtn.disabled = false; submitBtn.textContent = 'Salvar Personagem'; }
     });
@@ -574,7 +567,7 @@
       document.getElementById('modalFaceclaim').textContent = char.faceclaim || '';
       document.getElementById('modalPlayer').textContent = char.player || '';
       document.getElementById('modalCategory').textContent = char.category || '';
-      document.getElementById('modalStatus').textContent = char.status || 'Ocupado';
+      document.getElementById('modalStatus').textContent = 'Ocupado';
       document.getElementById('charModal').classList.add('open');
     };
     window.editCharacter = id => {
@@ -582,7 +575,7 @@
       jumpToForm();
       document.getElementById('charId').value = char.id; document.getElementById('charName').value = char.name || '';
       document.getElementById('charFaceclaim').value = char.faceclaim || ''; document.getElementById('charPlayer').value = char.player || '';
-      document.getElementById('charCategory').value = char.category || 'Herói'; document.getElementById('charStatus').value = char.status || 'Ocupado';
+      document.getElementById('charCategory').value = char.category || 'Herói';
       document.getElementById('charImageData').value = char.image || '';
       document.getElementById('charImageUrl').value = (char.image || '').startsWith('http') ? char.image : '';
       const p = document.getElementById('imagePreview'); p.src = char.image || ''; p.style.display = char.image ? 'block' : 'none';
@@ -596,22 +589,21 @@
 
     function renderCharacters() {
       try {
-        const q = document.getElementById('searchInput').value.toLowerCase(), st = document.getElementById('statusFilter').value;
+        const q = document.getElementById('searchInput').value.toLowerCase();
         const listEl = document.getElementById('characterList'); listEl.innerHTML = '';
-        characters.filter(c => ((c.name || '').toLowerCase().includes(q) || (c.faceclaim || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q) || (c.player || '').toLowerCase().includes(q)) && (st === 'Todos' || c.status === st))
+        characters.filter(c => (c.name || '').toLowerCase().includes(q) || (c.faceclaim || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q) || (c.player || '').toLowerCase().includes(q))
           .forEach(char => {
             const card = document.createElement('div'); card.className = 'character-card';
             const safeName = escapeHtml(char.name), safeFaceclaim = escapeHtml(char.faceclaim), safePlayer = escapeHtml(char.player);
-            const safeCategory = escapeHtml(char.category), safeStatus = escapeHtml(char.status || 'Ocupado'), safeId = escapeHtml(char.id);
+            const safeCategory = escapeHtml(char.category), safeId = escapeHtml(char.id);
             const initial = safeName.charAt(0).toUpperCase() || '?';
             const imgTag = char.image ? `<img src="${escapeHtml(char.image)}" alt="${safeName}" onerror="this.style.display='none'">` : `<div class="placeholder">${initial}</div>`;
-            card.innerHTML = `<div class="card-img" onclick="openCharacterModal('${safeId}')">${imgTag}<span class="status-badge ${safeStatus.toLowerCase()}">${safeStatus}</span></div><div class="card-info"><h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3><p><strong>Faceclaim:</strong> ${safeFaceclaim}</p><p><strong>Jogador:</strong> ${safePlayer}</p><p><strong>Categoria:</strong> ${safeCategory}</p><div class="card-actions"><button onclick="editCharacter('${safeId}')">Editar</button><button class="del" onclick="deleteCharacter('${safeId}')">Remover</button></div></div>`;
+            card.innerHTML = `<div class="card-img" onclick="openCharacterModal('${safeId}')">${imgTag}<span class="status-badge">Ocupado</span></div><div class="card-info"><h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3><p><strong>Faceclaim:</strong> ${safeFaceclaim}</p><p><strong>Jogador:</strong> ${safePlayer}</p><p><strong>Categoria:</strong> ${safeCategory}</p><div class="card-actions"><button onclick="editCharacter('${safeId}')">Editar</button><button class="del" onclick="deleteCharacter('${safeId}')">Remover</button></div></div>`;
             listEl.appendChild(card);
           });
       } catch (err) { setSyncMessage(`Erro ao renderizar cards: ${err.message}`, 'error'); }
     }
     document.getElementById('searchInput').addEventListener('input', renderCharacters);
-    document.getElementById('statusFilter').addEventListener('change', renderCharacters);
   </script>
 </body>
 </html>

@@ -3,131 +3,375 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Next Generation — Faceclaims</title>
+  <title>The Next Generation — RPG & Faceclaims</title>
   <style>
     :root {
-      --bg: #0f0f12;
-      --card: #1a1a20;
-      --accent: #d92626;
+      --bg: #0b0b0e;
+      --surface: #14141a;
+      --card: #1b1b23;
+      --accent: #e11d2e;
+      --accent-dark: #7f0d18;
       --gold: #f5b700;
-      --text: #f5f5f5;
-      --muted: #a0a0ab;
-      --border: #2c2c35;
+      --text: #f6f6f9;
+      --muted: #a6a6b5;
+      --border: #2e2e3b;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 900px; margin: 0 auto; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top, rgba(225, 29, 46, 0.22), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      padding: 18px 14px 40px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+
     header {
-      background: linear-gradient(135deg, #8b0000, #d92626);
-      padding: 24px 20px; border-radius: 16px; text-align: center;
-      border: 2px solid var(--gold); margin-bottom: 20px;
+      position: relative;
+      background: linear-gradient(145deg, #290509 0%, var(--accent-dark) 48%, var(--accent) 100%);
+      padding: 28px 20px 24px;
+      border-radius: 20px;
+      text-align: center;
+      border: 2px solid rgba(245, 183, 0, 0.85);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
     }
-    header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 1px; color: #fff; }
-    header p { margin: 6px 0 0; color: #ffe082; font-weight: 600; font-size: 0.95rem; }
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0b0b0e;
+      background: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+    }
+    header p {
+      margin: 8px 0 14px;
+      color: #ffe89e;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 11, 14, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #9e111e);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(225, 29, 46, 0.35);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
     .card-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
-    h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--gold); }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3.sub { margin: 18px 0 8px; font-size: 1rem; color: #fff; }
+    p.prose { margin: 0 0 12px; line-height: 1.62; color: #e4e4ec; font-size: 0.95rem; }
+    ul.rules-list { margin: 0; padding-left: 20px; display: grid; gap: 9px; color: #e4e4ec; line-height: 1.55; }
+    .lore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .lore-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .lore-tile strong { display: block; color: var(--gold); margin-bottom: 6px; font-size: 0.95rem; }
+    .lore-tile span { color: var(--muted); font-size: 0.88rem; line-height: 1.5; display: block; }
+
+    .sync-status {
+      font-size: 0.84rem;
+      color: #ffe082;
+      background: rgba(245, 183, 0, 0.09);
+      border: 1px solid rgba(245, 183, 0, 0.32);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+    .sync-status.error {
+      color: #ff9494;
+      background: rgba(225, 29, 46, 0.14);
+      border-color: rgba(225, 29, 46, 0.5);
+      font-weight: 600;
+    }
+    .sync-status.ok {
+      color: #8bf5a8;
+      background: rgba(46, 204, 113, 0.11);
+      border-color: rgba(46, 204, 113, 0.38);
+      font-weight: 600;
+    }
+
     form { display: grid; gap: 10px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
     input, select, button {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: #121216; color: var(--text); font-size: 0.95rem;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #101015;
+      color: var(--text);
+      font-size: 0.94rem;
     }
+    input:focus, select:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
     button.primary {
-      background: var(--accent); color: #fff; border: none;
-      font-weight: 700; cursor: pointer; padding: 12px;
+      background: linear-gradient(135deg, var(--accent), #a6111e);
+      color: #fff;
+      border: 1px solid rgba(245, 183, 0, 0.45);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 13px;
     }
-    button.primary:hover:not(:disabled) { background: #b91c1c; }
+    button.primary:hover:not(:disabled) { filter: brightness(1.08); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
+
     .preview-wrap { display: flex; align-items: center; gap: 12px; }
     #imagePreview {
-      width: 60px; height: 60px; object-fit: cover; border-radius: 8px;
-      border: 1px solid var(--border); display: none;
+      width: 64px; height: 64px; object-fit: cover; border-radius: 10px;
+      border: 1px solid var(--gold); display: none;
     }
+
     .filters { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .filters input { flex: 2; min-width: 180px; }
-    .filters select { flex: 1; min-width: 120px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .filters input { flex: 2; min-width: 190px; }
+    .filters select { flex: 1; min-width: 140px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
     .character-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .card-img { position: relative; height: 220px; background: #111; display: flex; align-items: center; justify-content: center; }
+    .character-card:hover { transform: translateY(-3px); border-color: rgba(245, 183, 0, 0.65); }
+    .card-img {
+      position: relative;
+      height: 235px;
+      background: linear-gradient(180deg, #1b1b24, #0e0e13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
     .card-img img { width: 100%; height: 100%; object-fit: cover; }
-    .placeholder { font-size: 3rem; font-weight: 800; color: var(--gold); }
+    .placeholder { font-size: 3.1rem; font-weight: 900; color: var(--gold); }
     .status-badge {
-      position: absolute; top: 8px; right: 8px; padding: 4px 8px;
-      border-radius: 99px; font-size: 0.72rem; font-weight: 700;
+      position: absolute; top: 9px; right: 9px; padding: 4px 9px;
+      border-radius: 999px; font-size: 0.7rem; font-weight: 800;
       background: var(--accent); color: #fff; text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
     }
-    .status-badge.reservado { background: var(--gold); color: #000; }
-    .card-info { padding: 12px; }
-    .card-info h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .card-info p { margin: 3px 0; font-size: 0.85rem; color: var(--muted); }
-    .card-info strong { color: var(--text); }
-    .card-actions { display: flex; gap: 6px; margin-top: 10px; }
-    .card-actions button { padding: 6px; font-size: 0.8rem; cursor: pointer; background: #262630; border: 1px solid var(--border); }
-    .card-actions button.del { color: #ff6b6b; }
-    .sync-status { font-size: 0.84rem; color: #ffe082; margin-bottom: 10px; word-break: break-word; }
-    .sync-status.error { color: #ff7b7b; font-weight: 600; }
-    .sync-status.ok { color: #7ef29d; font-weight: 600; }
+    .status-badge.reservado { background: var(--gold); color: #111; }
+    .card-info { padding: 12px 13px 14px; }
+    .card-info h3 { margin: 0 0 6px; font-size: 1.06rem; cursor: pointer; }
+    .card-info p { margin: 3px 0; font-size: 0.84rem; color: var(--muted); }
+    .card-info strong { color: #e8e8f0; }
+    .card-actions { display: flex; gap: 6px; margin-top: 11px; }
+    .card-actions button { padding: 7px; font-size: 0.8rem; cursor: pointer; background: #262632; border: 1px solid var(--border); }
+    .card-actions button.del { color: #ff7a7a; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--gold); border-radius: 16px; overflow: hidden;
+    }
+    .modal-card img { width: 100%; max-height: 330px; object-fit: cover; display: block; }
+    .modal-body { padding: 16px; }
+    .modal-body h3 { margin: 0 0 8px; color: var(--gold); font-size: 1.25rem; }
+    .modal-body p { margin: 4px 0; color: var(--muted); font-size: 0.92rem; }
+    .modal-body strong { color: var(--text); }
+    .modal-close { margin-top: 14px; background: var(--accent); color: #fff; border: none; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>THE NEXT GENERATION</h1>
-      <p>Lista Oficial de Personagens & Faceclaims • #marvel #multiverso #onlyasian</p>
+      <div class="kicker">RPG Multiversal • Instagram</div>
+      <h1>The Next Generation</h1>
+      <p>Legado, faceclaims e registros oficiais do novo ciclo</p>
+      <div class="tags">
+        <span class="tag">#marvel</span>
+        <span class="tag">#multiverso</span>
+        <span class="tag">#descendentes</span>
+        <span class="tag">#ação</span>
+        <span class="tag">#aventura</span>
+        <span class="tag">#onlyasian</span>
+      </div>
     </header>
 
-    <div class="card-box">
-      <div id="syncStatus" class="sync-status">Conectando ao banco compartilhado...</div>
-      <h2 id="formTitle">Cadastrar / Reservar Personagem</h2>
-      <form id="charForm">
-        <input type="hidden" id="charId" />
-        <input type="hidden" id="charImageData" />
-        <div class="row">
-          <input type="text" id="charName" placeholder="Nome do personagem *" required />
-          <input type="text" id="charFaceclaim" placeholder="Faceclaim (aparência usada) *" required />
-        </div>
-        <div class="row">
-          <input type="text" id="charPlayer" placeholder="Seu @ no Instagram *" required />
-          <select id="charCategory">
-            <option value="Herói">Herói / Descendente</option>
-            <option value="Vilão">Vilão</option>
-            <option value="Neutro">Neutro / Outro Universo</option>
-            <option value="ADM">ADM</option>
-          </select>
-        </div>
-        <div class="row">
-          <select id="charStatus">
+    <nav class="nav-tabs" aria-label="Seções do RPG">
+      <button type="button" class="tab-btn active" data-tab="faceclaims">Faceclaims</button>
+      <button type="button" class="tab-btn" data-tab="enredo">Enredo</button>
+      <button type="button" class="tab-btn" data-tab="regras">Regras</button>
+    </nav>
+
+    <section id="tab-faceclaims" class="tab-panel active">
+      <div class="card-box">
+        <div id="syncStatus" class="sync-status">Conectando ao banco compartilhado...</div>
+        <h2 id="formTitle">Cadastrar / Reservar Personagem</h2>
+        <form id="charForm">
+          <input type="hidden" id="charId" />
+          <input type="hidden" id="charImageData" />
+          <div class="row">
+            <input type="text" id="charName" placeholder="Nome do personagem *" required />
+            <input type="text" id="charFaceclaim" placeholder="Faceclaim (aparência usada) *" required />
+          </div>
+          <div class="row">
+            <input type="text" id="charPlayer" placeholder="Seu @ no Instagram *" required />
+            <select id="charCategory">
+              <option value="Herói">Herói / Descendente</option>
+              <option value="Vilão">Vilão</option>
+              <option value="Neutro">Neutro / Outro Universo</option>
+              <option value="ADM">ADM</option>
+            </select>
+          </div>
+          <div class="row">
+            <select id="charStatus">
+              <option value="Ocupado">Ocupado</option>
+              <option value="Reservado">Reservado</option>
+            </select>
+            <input type="file" id="charImageFile" accept="image/*" />
+          </div>
+          <div class="preview-wrap">
+            <img id="imagePreview" alt="Pré-visualização" />
+            <input type="url" id="charImageUrl" placeholder="Ou cole o link (URL) da imagem aqui" />
+          </div>
+          <button type="submit" id="submitBtn" class="primary">Salvar Personagem</button>
+        </form>
+      </div>
+
+      <div class="card-box">
+        <h2>Personagens em Uso</h2>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Buscar por nome, faceclaim ou @..." />
+          <select id="statusFilter">
+            <option value="Todos">Todos os status</option>
             <option value="Ocupado">Ocupado</option>
             <option value="Reservado">Reservado</option>
           </select>
-          <input type="file" id="charImageFile" accept="image/*" />
         </div>
-        <div class="preview-wrap">
-          <img id="imagePreview" alt="Pré-visualização" />
-          <input type="url" id="charImageUrl" placeholder="Ou cole o link (URL) da imagem aqui" />
-        </div>
-        <button type="submit" id="submitBtn" class="primary">Salvar Personagem</button>
-      </form>
-    </div>
-
-    <div class="card-box">
-      <h2>Personagens em Uso</h2>
-      <div class="filters">
-        <input type="text" id="searchInput" placeholder="Buscar por nome, faceclaim ou @..." />
-        <select id="statusFilter">
-          <option value="Todos">Todos os status</option>
-          <option value="Ocupado">Ocupado</option>
-          <option value="Reservado">Reservado</option>
-        </select>
+        <div id="characterList" class="grid"></div>
       </div>
-      <div id="characterList" class="grid"></div>
+    </section>
+
+    <section id="tab-enredo" class="tab-panel">
+      <div class="card-box">
+        <h2>Enredo — A Próxima Geração</h2>
+        <p class="prose">
+          Após colapsos de linha temporal e convergências entre Terras paralelas, os nomes que um dia sustentaram
+          a história já não caminham sozinhos. Em <strong>The Next Generation</strong>, descendentes, variantes,
+          herdeiros de mantos e novatos forjados nas ruínas do multiverso disputam espaço entre o legado e a própria escolha.
+        </p>
+        <p class="prose">
+          Entre academias clandestinas, laboratórios instáveis e alianças que duram o tempo de uma missão, cada
+          entrada no registro define quem carrega a chama — e quem reescreve o preço dela.
+        </p>
+        <div class="lore-grid">
+          <div class="lore-tile">
+            <strong>O Peso do Sobrenome</strong>
+            <span>Ser filho, pupilo ou variante de uma lenda abre portas, mas atrai caçadores de todas as dimensões.</span>
+          </div>
+          <div class="lore-tile">
+            <strong>Fendas Abertas</strong>
+            <span>Incursões pontuais misturam heróis, vilões e facções neutras em cenários urbanos e cósmicos.</span>
+          </div>
+          <div class="lore-tile">
+            <strong>Staff Fundadora</strong>
+            <span>Théo, Ariel, Dory e Charlie conduzem os arcos centrais, validações e eventos do universo.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-regras" class="tab-panel">
+      <div class="card-box">
+        <h2>Regras & Convivência</h2>
+        <ul class="rules-list">
+          <li><strong>Faceclaims únicos:</strong> não é permitido duplicar faceclaims já marcados como <em>Ocupado</em> ou <em>Reservado</em> (salvo acordo explícito da staff).</li>
+          <li><strong>Estética do RPG:</strong> o elenco segue a proposta <code>#onlyasian</code> dentro do recorte multiversal de ação e aventura.</li>
+          <li><strong>Reservas e fichas:</strong> reservas têm prazo combinado com a ADM; fichas inativas por muito tempo podem ser liberadas após aviso.</li>
+          <li><strong>Respeito fora de cena (OFF):</strong> tretas de personagem não justificam ataque pessoal, exposição ou desrespeito no grupo ou no Instagram.</li>
+          <li><strong>Edições e remoções:</strong> alterações estruturais, transferências de dono ou baixas de ficha devem ser alinhadas com a staff.</li>
+        </ul>
+        <h3 class="sub">Dica para fotos no cadastro</h3>
+        <p class="prose">
+          Para manter o carregamento rápido para todo mundo, prefira URLs diretas de imagem sempre que possível; uploads locais são comprimidos automaticamente antes de ir para o Firestore.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div id="charModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-card">
+      <img id="modalImg" alt="" style="display:none;" />
+      <div class="modal-body">
+        <h3 id="modalName"></h3>
+        <p><strong>Faceclaim:</strong> <span id="modalFaceclaim"></span></p>
+        <p><strong>Jogador:</strong> <span id="modalPlayer"></span></p>
+        <p><strong>Categoria:</strong> <span id="modalCategory"></span></p>
+        <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+        <button type="button" id="modalCloseBtn" class="modal-close">Fechar</button>
+      </div>
     </div>
   </div>
 
@@ -148,10 +392,10 @@
     };
 
     const defaultCharacters = [
-      { id: 'adm-1', name: 'Théo', faceclaim: 'Hwang Hyunjin', player: '@adm_theo', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-2', name: 'Ariel', faceclaim: 'Jeon Jungkook', player: '@adm_ariel', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-3', name: 'Dory', faceclaim: 'Kim Taehyung', player: '@adm_dory', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-4', name: 'Charlie', faceclaim: 'Lee Félix', player: '@adm_charlie', category: 'ADM', status: 'Ocupado', image: '' }
+      { id: 'adm-1', name: 'Vaga ADM #1', faceclaim: 'Hwang Hyunjin', player: 'Théo (@adm_theo)', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-2', name: 'Vaga ADM #2', faceclaim: 'Jeon Jungkook', player: 'Ariel (@adm_ariel)', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-3', name: 'Vaga ADM #3', faceclaim: 'Kim Taehyung', player: 'Dory (@adm_dory)', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-4', name: 'Vaga ADM #4', faceclaim: 'Lee Félix', player: 'Charlie (@adm_charlie)', category: 'ADM', status: 'Ocupado', image: '' }
     ];
 
     const app = initializeApp(firebaseConfig);
@@ -163,6 +407,14 @@
 
     const syncEl = document.getElementById('syncStatus');
     const submitBtn = document.getElementById('submitBtn');
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
+      });
+    });
 
     function setSyncMessage(msg, mode = 'warn') {
       syncEl.textContent = msg;
@@ -280,96 +532,4 @@
         setSyncMessage(`Salvo no Firebase: ${name} (${status}).`, 'ok');
       } catch (err) {
         setSyncMessage(`Falha ao salvar (${err.code || err.message}). Verifique as Regras do Firestore.`, 'error');
-        alert(`Erro ao salvar: ${err.code || err.message}`);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Salvar Personagem';
-      }
-    });
-
-    window.editCharacter = (id) => {
-      const char = characters.find(c => c.id === id);
-      if (!char) return;
-      document.getElementById('charId').value = char.id;
-      document.getElementById('charName').value = char.name || '';
-      document.getElementById('charFaceclaim').value = char.faceclaim || '';
-      document.getElementById('charPlayer').value = char.player || '';
-      document.getElementById('charCategory').value = char.category || 'Herói';
-      document.getElementById('charStatus').value = char.status || 'Ocupado';
-      document.getElementById('charImageData').value = char.image || '';
-      document.getElementById('charImageUrl').value = (char.image || '').startsWith('http') ? char.image : '';
-      const preview = document.getElementById('imagePreview');
-      if (char.image) { preview.src = char.image; preview.style.display = 'block'; }
-      else { preview.style.display = 'none'; }
-      document.getElementById('formTitle').textContent = 'Editando: ' + char.name;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    window.deleteCharacter = async (id) => {
-      if (!confirm('Tem certeza que deseja remover este personagem?')) return;
-      try {
-        await deleteDoc(doc(colRef, id));
-        setSyncMessage('Personagem removido do banco compartilhado.', 'ok');
-      } catch (err) {
-        setSyncMessage(`Erro ao remover (${err.code || err.message}).`, 'error');
-      }
-    };
-
-    function renderCharacters() {
-      try {
-        const q = document.getElementById('searchInput').value.toLowerCase();
-        const st = document.getElementById('statusFilter').value;
-        const listEl = document.getElementById('characterList');
-        listEl.innerHTML = '';
-
-        const filtered = characters.filter(char => {
-          const matchesSearch =
-            (char.name || '').toLowerCase().includes(q) ||
-            (char.faceclaim || '').toLowerCase().includes(q) ||
-            (char.player || '').toLowerCase().includes(q);
-          const matchesStatus = st === 'Todos' || char.status === st;
-          return matchesSearch && matchesStatus;
-        });
-
-        filtered.forEach(char => {
-          const card = document.createElement('div');
-          card.className = 'character-card';
-          const safeName = escapeHtml(char.name);
-          const safeFaceclaim = escapeHtml(char.faceclaim);
-          const safePlayer = escapeHtml(char.player);
-          const safeCategory = escapeHtml(char.category);
-          const safeStatus = escapeHtml(char.status || 'Ocupado');
-          const safeId = escapeHtml(char.id);
-          const initial = safeName.charAt(0).toUpperCase() || '?';
-          const imgTag = char.image
-            ? `<img src="${escapeHtml(char.image)}" alt="${safeName}" onerror="this.style.display='none'">`
-            : `<div class="placeholder">${initial}</div>`;
-
-          card.innerHTML = `
-            <div class="card-img">
-              ${imgTag}
-              <span class="status-badge ${safeStatus.toLowerCase()}">${safeStatus}</span>
-            </div>
-            <div class="card-info">
-              <h3>${safeName}</h3>
-              <p><strong>Faceclaim:</strong> ${safeFaceclaim}</p>
-              <p><strong>Jogador:</strong> ${safePlayer}</p>
-              <p><strong>Categoria:</strong> ${safeCategory}</p>
-              <div class="card-actions">
-                <button onclick="editCharacter('${safeId}')">Editar</button>
-                <button class="del" onclick="deleteCharacter('${safeId}')">Remover</button>
-              </div>
-            </div>
-          `;
-          listEl.appendChild(card);
-        });
-      } catch (err) {
-        setSyncMessage(`Erro ao renderizar cards: ${err.message}`, 'error');
-      }
-    }
-
-    document.getElementById('searchInput').addEventListener('input', renderCharacters);
-    document.getElementById('statusFilter').addEventListener('change', renderCharacters);
-  </script>
-</body>
-</html>
+        alert(`Erro ao salvar:

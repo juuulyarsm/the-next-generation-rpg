@@ -70,6 +70,7 @@
     .card-actions { display: flex; gap: 6px; margin-top: 10px; }
     .card-actions button { padding: 6px; font-size: 0.8rem; cursor: pointer; background: #262630; border: 1px solid var(--border); }
     .card-actions button.del { color: #ff6b6b; }
+    .sync-status { font-size: 0.82rem; color: #ffe082; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -80,8 +81,9 @@
     </header>
 
     <div class="card-box">
+      <div id="syncStatus" class="sync-status">Conectando ao banco compartilhado...</div>
       <h2 id="formTitle">Cadastrar / Reservar Personagem</h2>
-      <form id="charForm" onsubmit="saveCharacter(event)">
+      <form id="charForm">
         <input type="hidden" id="charId" />
         <input type="hidden" id="charImageData" />
         <div class="row">
@@ -102,11 +104,11 @@
             <option value="Ocupado">Ocupado</option>
             <option value="Reservado">Reservado</option>
           </select>
-          <input type="file" id="charImageFile" accept="image/*" onchange="handleImageUpload(this)" />
+          <input type="file" id="charImageFile" accept="image/*" />
         </div>
         <div class="preview-wrap">
           <img id="imagePreview" alt="Pré-visualização" />
-          <input type="url" id="charImageUrl" placeholder="Ou cole o link (URL) da imagem aqui" oninput="syncImageUrl(this.value)" />
+          <input type="url" id="charImageUrl" placeholder="Ou cole o link (URL) da imagem aqui" />
         </div>
         <button type="submit" class="primary">Salvar Personagem</button>
       </form>
@@ -115,8 +117,8 @@
     <div class="card-box">
       <h2>Personagens em Uso</h2>
       <div class="filters">
-        <input type="text" id="searchInput" placeholder="Buscar por nome, faceclaim ou @..." oninput="updateList()" />
-        <select id="statusFilter" onchange="updateList()">
+        <input type="text" id="searchInput" placeholder="Buscar por nome, faceclaim ou @..." />
+        <select id="statusFilter">
           <option value="Todos">Todos os status</option>
           <option value="Ocupado">Ocupado</option>
           <option value="Reservado">Reservado</option>
@@ -126,154 +128,7 @@
     </div>
   </div>
 
-  <script>
-    const defaultCharacters = [
-      { id: 'adm-1', name: 'Théo', faceclaim: 'Hwang Hyunjin', player: '@adm_theo', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-2', name: 'Ariel', faceclaim: 'Jeon Jungkook', player: '@adm_ariel', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-3', name: 'Dory', faceclaim: 'Kim Taehyung', player: '@adm_dory', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-4', name: 'Charlie', faceclaim: 'Lee Félix', player: '@adm_charlie', category: 'ADM', status: 'Ocupado', image: '' }
-    ];
-
-    let characters = JSON.parse(localStorage.getItem('tng_characters')) || [...defaultCharacters];
-
-    function saveData() {
-      localStorage.setItem('tng_characters', JSON.stringify(characters));
-    }
-
-    function isFaceclaimTaken(faceclaimName, excludeId = null) {
-      const normalized = faceclaimName.trim().toLowerCase();
-      return characters.some(c => c.id !== excludeId && c.faceclaim.trim().toLowerCase() === normalized);
-    }
-
-    function syncImageUrl(url) {
-      const val = url.trim();
-      document.getElementById('charImageData').value = val;
-      const preview = document.getElementById('imagePreview');
-      if (val) { preview.src = val; preview.style.display = 'block'; }
-      else { preview.style.display = 'none'; }
-    }
-
-    function handleImageUpload(fileInput) {
-      const file = fileInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          const canvas = document.createElement('canvas');
-          const maxWidth = 600;
-          const scale = Math.min(maxWidth / img.width, 1);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressedData = canvas.toDataURL('image/jpeg', 0.8);
-          document.getElementById('charImageData').value = compressedData;
-          const preview = document.getElementById('imagePreview');
-          preview.src = compressedData;
-          preview.style.display = 'block';
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveCharacter(event) {
-      event.preventDefault();
-      const id = document.getElementById('charId').value;
-      const name = document.getElementById('charName').value.trim();
-      const faceclaim = document.getElementById('charFaceclaim').value.trim();
-      const player = document.getElementById('charPlayer').value.trim();
-      const category = document.getElementById('charCategory').value;
-      const status = document.getElementById('charStatus').value;
-      const image = document.getElementById('charImageData').value;
-
-      if (isFaceclaimTaken(faceclaim, id || null)) {
-        alert(`O faceclaim "${faceclaim}" já está ocupado ou reservado!`);
-        return;
-      }
-
-      if (id) {
-        const idx = characters.findIndex(c => c.id === id);
-        if (idx !== -1) characters[idx] = { id, name, faceclaim, player, category, status, image };
-      } else {
-        characters.push({ id: 'char-' + Date.now(), name, faceclaim, player, category, status, image });
-      }
-
-      saveData();
-      event.target.reset();
-      document.getElementById('charId').value = '';
-      document.getElementById('charImageData').value = '';
-      document.getElementById('imagePreview').style.display = 'none';
-      document.getElementById('formTitle').textContent = 'Cadastrar / Reservar Personagem';
-      updateList();
-    }
-
-    function editCharacter(id) {
-      const char = characters.find(c => c.id === id);
-      if (!char) return;
-      document.getElementById('charId').value = char.id;
-      document.getElementById('charName').value = char.name;
-      document.getElementById('charFaceclaim').value = char.faceclaim;
-      document.getElementById('charPlayer').value = char.player;
-      document.getElementById('charCategory').value = char.category;
-      document.getElementById('charStatus').value = char.status;
-      document.getElementById('charImageData').value = char.image || '';
-      const preview = document.getElementById('imagePreview');
-      if (char.image) { preview.src = char.image; preview.style.display = 'block'; }
-      else { preview.style.display = 'none'; }
-      document.getElementById('formTitle').textContent = 'Editando: ' + char.name;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function deleteCharacter(id) {
-      if (!confirm('Tem certeza que deseja remover este personagem?')) return;
-      characters = characters.filter(c => c.id !== id);
-      saveData();
-      updateList();
-    }
-
-    function updateList() {
-      const q = document.getElementById('searchInput').value;
-      const st = document.getElementById('statusFilter').value;
-      renderCharacters(q, st);
-    }
-
-    function renderCharacters(searchQuery = '', statusFilter = 'Todos') {
-      const listEl = document.getElementById('characterList');
-      listEl.innerHTML = '';
-      const filtered = characters.filter(char => {
-        const matchesSearch =
-          char.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          char.faceclaim.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          char.player.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesStatus = statusFilter === 'Todos' || char.status === statusFilter;
-        return matchesSearch && matchesStatus;
-      });
-
-      filtered.forEach(char => {
-        const card = document.createElement('div');
-        card.className = 'character-card';
-        card.innerHTML = `
-          <div class="card-img">
-            ${char.image ? `<img src="${char.image}" alt="${char.name}">` : `<div class="placeholder">${char.name.charAt(0).toUpperCase()}</div>`}
-            <span class="status-badge ${char.status.toLowerCase()}">${char.status}</span>
-          </div>
-          <div class="card-info">
-            <h3>${char.name}</h3>
-            <p><strong>Faceclaim:</strong> ${char.faceclaim}</p>
-            <p><strong>Jogador:</strong> ${char.player}</p>
-            <p><strong>Categoria:</strong> ${char.category}</p>
-            <div class="card-actions">
-              <button onclick="editCharacter('${char.id}')">Editar</button>
-              <button class="del" onclick="deleteCharacter('${char.id}')">Remover</button>
-            </div>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => renderCharacters());
-  </script>
-</body>
-</html>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs

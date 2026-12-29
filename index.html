@@ -28,13 +28,40 @@
     .container { max-width: 980px; margin: 0 auto; }
 
     header {
+      position: relative;
       background: linear-gradient(145deg, #290509 0%, var(--accent-dark) 48%, var(--accent) 100%);
-      padding: 28px 20px 24px;
       border-radius: 20px;
+      overflow: hidden;
       text-align: center;
       border: 2px solid rgba(245, 183, 0, 0.85);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
       margin-bottom: 16px;
+    }
+    .banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 21 / 8;
+      min-height: 175px;
+      max-height: 360px;
+      background: #7f0d18;
+    }
+    .banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .banner-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 11, 14, 0.08) 35%, rgba(11, 11, 14, 0.88) 100%);
+      pointer-events: none;
+    }
+    .header-meta {
+      position: relative;
+      padding: 16px 20px 22px;
+      background: linear-gradient(180deg, rgba(11, 11, 14, 0.92), rgba(41, 5, 9, 0.96));
     }
     .kicker {
       display: inline-block;
@@ -46,16 +73,9 @@
       background: var(--gold);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    header h1 {
-      margin: 0;
-      font-size: clamp(1.7rem, 4vw, 2.45rem);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
-    }
-    header p { margin: 8px 0 14px; color: #ffe89e; font-weight: 600; font-size: 0.96rem; }
+    .header-meta p { margin: 4px 0 12px; color: #ffe89e; font-weight: 600; font-size: 0.94rem; }
     .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
     .tag {
       font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
@@ -77,20 +97,33 @@
 
     .card-box {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; margin-bottom: 18px;
+      border-radius: 16px; padding: 22px; margin-bottom: 18px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
-    h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--gold); }
-    h3.sub { margin: 18px 0 8px; font-size: 1rem; color: #fff; }
-    p.prose { margin: 0 0 12px; line-height: 1.62; color: #e4e4ec; font-size: 0.95rem; }
-    ul.rules-list { margin: 0; padding-left: 20px; display: grid; gap: 9px; color: #e4e4ec; line-height: 1.55; }
-    .lore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
-    .lore-tile {
-      background: var(--card); border: 1px solid var(--border);
-      border-left: 4px solid var(--gold); border-radius: 12px; padding: 14px;
+    h2 { margin: 0 0 14px; font-size: 1.25rem; color: var(--gold); }
+    p.prose { margin: 0 0 13px; line-height: 1.66; color: #e8e8f0; font-size: 0.96rem; }
+    p.prose em { color: #ffe082; font-style: italic; }
+    .quote-highlight {
+      margin: 16px 0 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--gold);
+      background: rgba(245, 183, 0, 0.08);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: #ffe89e;
+      font-weight: 600;
     }
-    .lore-tile strong { display: block; color: var(--gold); margin-bottom: 6px; font-size: 0.95rem; }
-    .lore-tile span { color: var(--muted); font-size: 0.88rem; line-height: 1.5; display: block; }
+
+    .rule-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .rule-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--gold); letter-spacing: 0.3px; }
+    .rule-item p { margin: 0; font-size: 0.93rem; line-height: 1.58; color: #e4e4ec; }
 
     .sync-status {
       font-size: 0.84rem; color: #ffe082; background: rgba(245, 183, 0, 0.09);
@@ -153,16 +186,20 @@
 <body>
   <div class="container">
     <header>
-      <div class="kicker">RPG Multiversal • Instagram</div>
-      <h1>The Next Generation</h1>
-      <p>Legado, faceclaims e registros oficiais do novo ciclo</p>
-      <div class="tags">
-        <span class="tag">#marvel</span>
-        <span class="tag">#multiverso</span>
-        <span class="tag">#descendentes</span>
-        <span class="tag">#ação</span>
-        <span class="tag">#aventura</span>
-        <span class="tag">#onlyasian</span>
+      <div class="banner-wrap">
+        <img src="./banner.jpg" alt="Banner oficial de The Next Generation" />
+      </div>
+      <div class="header-meta">
+        <div class="kicker">Status: Iniciado • All Genders</div>
+        <p>Porque salvar o mundo é tradição de família. Destruí-lo, aparentemente, também.</p>
+        <div class="tags">
+          <span class="tag">#marvel</span>
+          <span class="tag">#multiverso</span>
+          <span class="tag">#descendentes</span>
+          <span class="tag">#ação</span>
+          <span class="tag">#aventura</span>
+          <span class="tag">#onlyasian</span>
+        </div>
       </div>
     </header>
 
@@ -223,47 +260,58 @@
 
     <section id="tab-enredo" class="tab-panel">
       <div class="card-box">
-        <h2>Enredo — A Próxima Geração</h2>
-        <p class="prose">
-          Após colapsos de linha temporal e convergências entre Terras paralelas, os nomes que um dia sustentaram
-          a história já não caminham sozinhos. Em <strong>The Next Generation</strong>, descendentes, variantes,
-          herdeiros de mantos e novatos forjados nas ruínas do multiverso disputam espaço entre o legado e a própria escolha.
-        </p>
-        <p class="prose">
-          Entre academias clandestinas, laboratórios instáveis e alianças que duram o tempo de uma missão, cada
-          entrada no registro define quem carrega a chama — e quem reescreve o preço dela.
-        </p>
-        <div class="lore-grid">
-          <div class="lore-tile">
-            <strong>O Peso do Sobrenome</strong>
-            <span>Ser filho, pupilo ou variante de uma lenda abre portas, mas atrai caçadores de todas as dimensões.</span>
-          </div>
-          <div class="lore-tile">
-            <strong>Fendas Abertas</strong>
-            <span>Incursões pontuais misturam heróis, vilões e facções neutras em cenários urbanos e cósmicos.</span>
-          </div>
-          <div class="lore-tile">
-            <strong>Staff Fundadora</strong>
-            <span>Théo, Ariel, Dory e Charlie conduzem os arcos centrais, validações e eventos do universo.</span>
-          </div>
-        </div>
+        <h2>Enredo — The Next Generation</h2>
+        <p class="prose">Nova York já sobreviveu a invasões alienígenas, deuses enfurecidos, robôs genocidas e algumas decisões questionáveis dos Vingadores. Mas, aparentemente, ninguém preparou a cidade para a próxima geração.</p>
+        <p class="prose">Filhos de heróis cresceram ouvindo histórias sobre salvar o mundo, grandes sacrifícios e a importância de nunca brincar com forças que não compreendem. Uma pena que quatro deles tenham interpretado esses ensinamentos como sugestões.</p>
+        <p class="prose">O filho de Peter Parker queria recuperar a mãe. A filha de Jean Grey queria provar que seus poderes não eram uma ameaça. A filha de Wanda Maximoff queria descobrir até onde a realidade poderia ser manipulada. E a filha de Tony Stark queria provar que sua genialidade não dependia do sobrenome que carregava.</p>
+        <p class="prose">Quatro motivos diferentes. Uma ideia péssima em comum.</p>
+        <p class="prose">O resultado? Uma experiência dimensional saiu completamente do controle, as fronteiras entre universos foram rompidas e Nova York ganhou visitantes que definitivamente não estavam na lista de convidados.</p>
+        <p class="prose">Agora, descendentes de heróis, vilões e figuras que sequer existem naquela realidade começam a aparecer. Alguns perderam tudo. Outros estão procurando respostas. Há quem queira voltar para casa e quem esteja disposto a destruir aquele universo por acreditar que foi responsável pela ruína do seu.</p>
+        <p class="prose">E os quatro responsáveis pelo desastre? Ainda estão tentando entender o tamanho da besteira que fizeram.</p>
+        <p class="prose">Mas existe um detalhe que ninguém parece compreender: o dispositivo foi desligado, porém as rupturas continuam aumentando. Talvez o problema nunca tenha sido apenas a máquina.</p>
+        <p class="prose">Imagine encontrar outra versão de si mesmo. Descobrir que seus pais tiveram destinos completamente diferentes em outra realidade. Conhecer alguém que deveria ser seu inimigo, mas que, em outro universo, cresceu ao seu lado. Ou descobrir que a pessoa responsável por destruir sua casa está bem diante de você.</p>
+        <p class="prose">E, enquanto os novos visitantes tentam sobreviver em uma realidade que não lhes pertence, os quatro precisam decidir até onde estão dispostos a ir para consertar o próprio erro. Afinal, crescer à sombra dos maiores heróis do mundo já era complicado. Agora, precisam descobrir se são capazes de se tornar heróis por conta própria.</p>
+        <p class="prose">E aí fica a pergunta: <em>de qual universo você veio e o que está disposto a fazer para voltar?</em></p>
+        <p class="prose"><strong>The Next Generation</strong> é um RPG ambientado no universo Marvel, com foco na nova geração de descendentes, multiverso, conflitos familiares, alianças improváveis, rivalidades, mistérios e, principalmente, nas consequências de escolhas que jamais deveriam ter sido feitas.</p>
+        <div class="quote-highlight">Porque salvar o mundo é tradição de família. Destruí-lo, aparentemente, também.</div>
       </div>
     </section>
 
     <section id="tab-regras" class="tab-panel">
       <div class="card-box">
-        <h2>Regras & Convivência</h2>
-        <ul class="rules-list">
-          <li><strong>Faceclaims únicos:</strong> não é permitido duplicar faceclaims já marcados como <em>Ocupado</em> ou <em>Reservado</em> (salvo acordo explícito da staff).</li>
-          <li><strong>Estética do RPG:</strong> o elenco segue a proposta <code>#onlyasian</code> dentro do recorte multiversal de ação e aventura.</li>
-          <li><strong>Reservas e fichas:</strong> reservas têm prazo combinado com a ADM; fichas inativas por muito tempo podem ser liberadas após aviso.</li>
-          <li><strong>Respeito fora de cena (OFF):</strong> tretas de personagem não justificam ataque pessoal, exposição ou desrespeito no grupo ou no Instagram.</li>
-          <li><strong>Edições e remoções:</strong> alterações estruturais, transferências de dono ou baixas de ficha devem ser alinhadas com a staff.</li>
-        </ul>
-        <h3 class="sub">Dica para fotos no cadastro</h3>
-        <p class="prose">
-          Para manter o carregamento rápido para todo mundo, prefira URLs diretas de imagem sempre que possível; uploads locais são comprimidos automaticamente antes de ir para o Firestore.
-        </p>
+        <h2>Regras</h2>
+        <div class="rule-item">
+          <h3>01. Respeito em primeiro lugar</h3>
+          <p>Respeite todos os integrantes do RPG. Brigas, provocações ofensivas, preconceito, perseguições ou qualquer tipo de constrangimento não serão tolerados. Problemas devem ser resolvidos com diálogo e, se necessário, com a administração.</p>
+        </div>
+        <div class="rule-item">
+          <h3>02. Não controle o personagem alheio</h3>
+          <p>Cada jogador é responsável exclusivamente pelo próprio personagem. Não determine ações, pensamentos, sentimentos ou reações de personagens de outros participantes sem autorização.</p>
+        </div>
+        <div class="rule-item">
+          <h3>03. Respeite o plot e a continuidade</h3>
+          <p>Alterações importantes na história, acontecimentos que afetem o universo ou mudanças significativas no passado dos personagens devem ser conversadas com a administração antes de serem introduzidas.</p>
+        </div>
+        <div class="rule-item">
+          <h3>04. Personagens e poderes</h3>
+          <p>Personagens originais são bem-vindos! Entretanto, habilidades, poderes e limitações devem ser equilibrados. Ninguém é invencível, onipotente ou imune às consequências de suas escolhas.</p>
+        </div>
+        <div class="rule-item">
+          <h3>05. Cuidado com o metagaming</h3>
+          <p>Seu personagem não sabe necessariamente aquilo que você sabe como jogador. Informações obtidas fora do RPG não devem ser utilizadas dentro da narrativa sem uma justificativa coerente.</p>
+        </div>
+        <div class="rule-item">
+          <h3>06. Organização e atividade</h3>
+          <p>Evite abandonar cenas sem aviso, monopolizar acontecimentos importantes ou deixar outros jogadores esperando indefinidamente. Caso precise se ausentar, comunique a administração.</p>
+        </div>
+        <div class="rule-item">
+          <h3>07. Liberdade criativa com responsabilidade</h3>
+          <p>Romances, rivalidades, conflitos, amizades e alianças são incentivados. Contudo, cenas sensíveis devem respeitar os limites dos envolvidos. Nenhum jogador é obrigado a desenvolver uma situação com a qual não se sinta confortável. Lembrando que, <strong>se vocês optarem por qualquer relação antes que ambos tenham menos de duas semanas ativos no RPG e por ventura o coleguinha for um fdp com seu personagem</strong>, isso é algo que você em off está assumindo o risco. Não iremos proibir romances, mas se o colega sair pegando geral, não iremos nos intrometer. Afinal, quem escolheu se arriscar em dois dias de RPG com relacionamento foram vocês, sem conhecer a pessoa ou sua índole.</p>
+        </div>
+        <div class="rule-item">
+          <h3>08. Decisões da administração</h3>
+          <p>A administração será responsável por organizar acontecimentos gerais, mediar conflitos e manter a coerência da narrativa. Dúvidas, sugestões e reclamações serão sempre bem-vindas, desde que apresentadas com respeito. Afinal, o RPG é algo que só existe se ambas as partes tiverem diálogo e ideias. Ou seja, se vocês têm alguma dinâmica ou algo que acreditam ser legal a ser incrementado, fiquem à vontade para falar com os ADMs responsáveis por essa atividade.</p>
+        </div>
       </div>
     </section>
   </div>

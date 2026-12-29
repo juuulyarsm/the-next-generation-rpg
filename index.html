@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Next Generation — RPG & Faceclaims</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0b0b0e;
@@ -15,8 +18,11 @@
       --text: #f6f6f9;
       --muted: #a6a6b5;
       --border: #2e2e3b;
+      --font-display: "Bangers", system-ui, sans-serif;
+      --font-heading: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; font-family: var(--font-body); }
     body {
       margin: 0;
       background:
@@ -28,131 +34,71 @@
       overflow-x: hidden;
     }
     #riftCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.72;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.72;
     }
     .container { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; }
 
     @keyframes borderPulse {
-      0%, 100% {
-        border-color: rgba(245, 183, 0, 0.75);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), 0 0 0 rgba(225, 29, 46, 0);
-      }
-      50% {
-        border-color: rgba(255, 224, 102, 1);
-        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65), 0 0 26px rgba(225, 29, 46, 0.35);
-      }
+      0%, 100% { border-color: rgba(245, 183, 0, 0.75); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58); }
+      50% { border-color: rgba(255, 224, 102, 1); box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65), 0 0 26px rgba(225, 29, 46, 0.35); }
     }
-    @keyframes tabEnter {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes cardPop {
-      from { opacity: 0; transform: translateY(12px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes sheenSweep {
-      0% { transform: translateX(-140%) skewX(-18deg); }
-      60%, 100% { transform: translateX(260%) skewX(-18deg); }
-    }
+    @keyframes tabEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cardPop { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes sheenSweep { 0% { transform: translateX(-140%) skewX(-18deg); } 60%, 100% { transform: translateX(260%) skewX(-18deg); } }
 
     header {
       position: relative;
       background: linear-gradient(145deg, #290509 0%, var(--accent-dark) 48%, var(--accent) 100%);
-      border-radius: 20px;
-      overflow: hidden;
-      text-align: center;
+      border-radius: 20px; overflow: hidden; text-align: center;
       border: 2px solid rgba(245, 183, 0, 0.85);
-      animation: borderPulse 4.2s ease-in-out infinite;
-      margin-bottom: 16px;
+      animation: borderPulse 4.2s ease-in-out infinite; margin-bottom: 16px;
     }
     header::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 36%;
-      height: 100%;
+      content: ""; position: absolute; top: 0; left: 0; width: 36%; height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 235, 170, 0.16), transparent);
-      animation: sheenSweep 6.5s ease-in-out infinite;
-      pointer-events: none;
+      animation: sheenSweep 6.5s ease-in-out infinite; pointer-events: none;
     }
     .banner-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 21 / 8;
-      min-height: 175px;
-      max-height: 360px;
+      position: relative; width: 100%; aspect-ratio: 21 / 8; min-height: 175px; max-height: 360px;
       background: linear-gradient(145deg, #290509 0%, var(--accent-dark) 52%, var(--accent) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
     }
-    .banner-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.8s ease;
-    }
+    .banner-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
     header:hover .banner-wrap img { transform: scale(1.025); }
     .banner-wrap.broken img { display: none; }
     .banner-fallback {
-      display: none;
-      padding: 20px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 900;
-      font-size: clamp(1.5rem, 4vw, 2.3rem);
-      color: #fff;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+      display: none; padding: 20px; font-family: var(--font-display); letter-spacing: 3px;
+      font-size: clamp(2.1rem, 6vw, 3.4rem); color: #fff; text-shadow: 0 4px 0 #0b0b0e;
     }
     .banner-wrap.broken .banner-fallback { display: block; }
     .banner-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(11, 11, 14, 0.08) 35%, rgba(11, 11, 14, 0.88) 100%);
       pointer-events: none;
     }
     .header-meta {
-      position: relative;
-      padding: 16px 20px 22px;
+      position: relative; padding: 16px 20px 22px;
       background: linear-gradient(180deg, rgba(11, 11, 14, 0.92), rgba(41, 5, 9, 0.96));
     }
     .kicker {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #0b0b0e;
-      background: var(--gold);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      display: inline-block; font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: #0b0b0e; background: var(--gold);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     }
-    .header-meta p { margin: 4px 0 12px; color: #ffe89e; font-weight: 600; font-size: 0.94rem; }
+    .header-meta p { margin: 4px 0 12px; color: #ffe89e; font-weight: 600; font-size: 0.95rem; }
     .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
     .tag {
-      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      font-family: var(--font-heading); font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
       background: rgba(11, 11, 14, 0.65); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .tag:hover { transform: translateY(-2px); border-color: var(--gold); }
 
     .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
     .tab-btn {
-      padding: 12px 10px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.92rem; cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      font-family: var(--font-heading); padding: 12px 10px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
     }
-    .tab-btn:active { transform: scale(0.97); }
     .tab-btn.active {
       background: linear-gradient(135deg, var(--accent), #9e111e);
       color: #fff; border-color: var(--gold); box-shadow: 0 6px 18px rgba(225, 29, 46, 0.35);
@@ -164,11 +110,9 @@
     .card-box {
       background: rgba(20, 20, 26, 0.92); backdrop-filter: blur(6px);
       border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
-    h2 { margin: 0 0 14px; font-size: 1.25rem; color: var(--gold); }
-    p.prose { margin: 0 0 13px; line-height: 1.66; color: #e8e8f0; font-size: 0.96rem; }
-    p.prose em { color: #ffe082; font-style: italic; }
+    h2 { margin: 0 0 14px; font-family: var(--font-display); letter-spacing: 1.5px; font-size: 1.65rem; color: var(--gold); }
+    p.prose { margin: 0 0 13px; line-height: 1.68; color: #e8e8f0; font-size: 0.96rem; }
     .quote-highlight {
       margin: 16px 0 0; padding: 14px 16px; border-left: 4px solid var(--gold);
       background: rgba(245, 183, 0, 0.08); border-radius: 0 12px 12px 0;
@@ -177,21 +121,23 @@
 
     .rule-item {
       background: var(--card); border: 1px solid var(--border);
-      border-left: 4px solid var(--accent); border-radius: 12px;
-      padding: 14px 16px; margin-bottom: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
     }
-    .rule-item:hover { transform: translateX(4px); border-left-color: var(--gold); }
-    .rule-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--gold); letter-spacing: 0.3px; }
+    .rule-item h3 { margin: 0 0 6px; font-family: var(--font-heading); font-size: 1rem; color: var(--gold); }
     .rule-item p { margin: 0; font-size: 0.93rem; line-height: 1.58; color: #e4e4ec; }
 
-    .sync-status {
+    .sync-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       font-size: 0.84rem; color: #ffe082; background: rgba(245, 183, 0, 0.09);
-      border: 1px solid rgba(245, 183, 0, 0.32); padding: 9px 12px; border-radius: 10px;
-      margin-bottom: 14px; word-break: break-word;
+      border: 1px solid rgba(245, 183, 0, 0.32); padding: 9px 12px; border-radius: 10px; margin-bottom: 14px;
     }
-    .sync-status.error { color: #ff9494; background: rgba(225, 29, 46, 0.14); border-color: rgba(225, 29, 46, 0.5); font-weight: 600; }
-    .sync-status.ok { color: #8bf5a8; background: rgba(46, 204, 113, 0.11); border-color: rgba(46, 204, 113, 0.38); font-weight: 600; }
+    .sync-bar.error { color: #ff9494; background: rgba(225, 29, 46, 0.14); border-color: rgba(225, 29, 46, 0.5); font-weight: 600; }
+    .sync-bar.ok { color: #8bf5a8; background: rgba(46, 204, 113, 0.11); border-color: rgba(46, 204, 113, 0.38); font-weight: 600; }
+    .sync-text { flex: 1; min-width: 210px; }
+    .sync-btn {
+      width: auto; padding: 6px 11px; font-size: 0.78rem; font-family: var(--font-heading);
+      font-weight: 700; cursor: pointer; background: #262632; border: 1px solid var(--gold); color: var(--gold);
+    }
 
     form { display: grid; gap: 10px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -199,17 +145,11 @@
     input, select, button {
       width: 100%; padding: 11px 13px; border-radius: 10px;
       border: 1px solid var(--border); background: #101015; color: var(--text); font-size: 0.94rem;
-      transition: border-color 0.2s ease, transform 0.15s ease;
     }
-    input:focus, select:focus { outline: none; border-color: var(--gold); }
     button.primary {
-      background: linear-gradient(135deg, var(--accent), #a6111e);
+      font-family: var(--font-heading); background: linear-gradient(135deg, var(--accent), #a6111e);
       color: #fff; border: 1px solid rgba(245, 183, 0, 0.45); font-weight: 700; cursor: pointer; padding: 13px;
     }
-    button.primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
-    button.primary:active:not(:disabled) { transform: scale(0.985); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-
     .preview-wrap { display: flex; align-items: center; gap: 12px; }
     #imagePreview { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--gold); display: none; }
 
@@ -220,49 +160,34 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
     .character-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-      animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-      animation-delay: calc(var(--i, 0) * 45ms);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .character-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(245, 183, 0, 0.8);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48), 0 0 16px rgba(225, 29, 46, 0.22);
+      animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 45ms);
     }
     .card-img { position: relative; height: 235px; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .character-card:hover .card-img img { transform: scale(1.045); }
-    .placeholder { font-size: 3.1rem; font-weight: 900; color: var(--gold); }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .placeholder { font-family: var(--font-display); font-size: 3.4rem; color: var(--gold); }
     .status-badge {
       position: absolute; top: 9px; right: 9px; padding: 4px 9px; border-radius: 999px;
-      font-size: 0.7rem; font-weight: 800; background: var(--accent); color: #fff; text-transform: uppercase;
+      font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; background: var(--accent); color: #fff; text-transform: uppercase;
     }
     .status-badge.reservado { background: var(--gold); color: #111; }
     .card-info { padding: 12px 13px 14px; }
-    .card-info h3 { margin: 0 0 6px; font-size: 1.06rem; cursor: pointer; }
+    .card-info h3 { margin: 0 0 6px; font-family: var(--font-heading); font-size: 1.08rem; cursor: pointer; }
     .card-info p { margin: 3px 0; font-size: 0.84rem; color: var(--muted); }
     .card-actions { display: flex; gap: 6px; margin-top: 11px; }
     .card-actions button { padding: 7px; font-size: 0.8rem; cursor: pointer; background: #262632; border: 1px solid var(--border); }
-    .card-actions button:hover { border-color: var(--gold); }
     .card-actions button.del { color: #ff7a7a; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-    .modal-backdrop.open { display: flex; animation: tabEnter 0.2s ease; }
+    .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--gold); border-radius: 16px; overflow: hidden; }
     .modal-card img { width: 100%; max-height: 330px; object-fit: cover; display: block; }
     .modal-body { padding: 16px; }
-    .modal-body h3 { margin: 0 0 8px; color: var(--gold); font-size: 1.25rem; }
+    .modal-body h3 { margin: 0 0 8px; font-family: var(--font-display); color: var(--gold); font-size: 1.6rem; }
     .modal-body p { margin: 4px 0; color: var(--muted); font-size: 0.92rem; }
-    .modal-close { margin-top: 14px; background: var(--accent); color: #fff; border: none; font-weight: 700; cursor: pointer; }
-
-    @media (prefers-reduced-motion: reduce) {
-      #riftCanvas { display: none; }
-      header, header::after, section.tab-panel.active, .character-card, .modal-backdrop.open { animation: none; }
-      .banner-wrap img, .card-img img, .character-card, .rule-item, .tag { transition: none; }
-    }
+    .modal-close { margin-top: 14px; font-family: var(--font-heading); background: var(--accent); color: #fff; border: none; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -270,23 +195,15 @@
   <div class="container">
     <header>
       <div class="banner-wrap" id="bannerWrap">
-        <img
-          src="./banner.jpg"
-          alt="Banner oficial de The Next Generation"
-          onerror="document.getElementById('bannerWrap').classList.add('broken')"
-        />
+        <img src="./banner.jpg" alt="Banner oficial de The Next Generation" onerror="document.getElementById('bannerWrap').classList.add('broken')" />
         <div class="banner-fallback">The Next Generation</div>
       </div>
       <div class="header-meta">
         <div class="kicker">Status: Iniciado • All Genders</div>
         <p>Porque salvar o mundo é tradição de família. Destruí-lo, aparentemente, também.</p>
         <div class="tags">
-          <span class="tag">#marvel</span>
-          <span class="tag">#multiverso</span>
-          <span class="tag">#descendentes</span>
-          <span class="tag">#ação</span>
-          <span class="tag">#aventura</span>
-          <span class="tag">#onlyasian</span>
+          <span class="tag">#marvel</span><span class="tag">#multiverso</span><span class="tag">#descendentes</span>
+          <span class="tag">#ação</span><span class="tag">#aventura</span><span class="tag">#onlyasian</span>
         </div>
       </div>
     </header>
@@ -299,11 +216,13 @@
 
     <section id="tab-faceclaims" class="tab-panel active">
       <div class="card-box">
-        <div id="syncStatus" class="sync-status">Conectando ao banco compartilhado...</div>
+        <div id="syncStatus" class="sync-bar">
+          <span id="syncText" class="sync-text">Conectando ao banco compartilhado...</span>
+          <button type="button" id="retrySyncBtn" class="sync-btn">Reconectar</button>
+        </div>
         <h2 id="formTitle">Cadastrar / Reservar Personagem</h2>
         <form id="charForm">
-          <input type="hidden" id="charId" />
-          <input type="hidden" id="charImageData" />
+          <input type="hidden" id="charId" /><input type="hidden" id="charImageData" />
           <div class="row">
             <input type="text" id="charName" placeholder="Nome do personagem *" required />
             <input type="text" id="charFaceclaim" placeholder="Faceclaim (aparência usada) *" required />
@@ -311,17 +230,12 @@
           <div class="row">
             <input type="text" id="charPlayer" placeholder="Seu @ no Instagram *" required />
             <select id="charCategory">
-              <option value="Herói">Herói / Descendente</option>
-              <option value="Vilão">Vilão</option>
-              <option value="Neutro">Neutro / Outro Universo</option>
-              <option value="ADM">ADM</option>
+              <option value="Herói">Herói / Descendente</option><option value="Vilão">Vilão</option>
+              <option value="Neutro">Neutro / Outro Universo</option><option value="ADM">ADM</option>
             </select>
           </div>
           <div class="row">
-            <select id="charStatus">
-              <option value="Ocupado">Ocupado</option>
-              <option value="Reservado">Reservado</option>
-            </select>
+            <select id="charStatus"><option value="Ocupado">Ocupado</option><option value="Reservado">Reservado</option></select>
             <input type="file" id="charImageFile" accept="image/*" />
           </div>
           <div class="preview-wrap">
@@ -331,16 +245,11 @@
           <button type="submit" id="submitBtn" class="primary">Salvar Personagem</button>
         </form>
       </div>
-
       <div class="card-box">
         <h2>Personagens em Uso</h2>
         <div class="filters">
           <input type="text" id="searchInput" placeholder="Buscar por nome, faceclaim ou @..." />
-          <select id="statusFilter">
-            <option value="Todos">Todos os status</option>
-            <option value="Ocupado">Ocupado</option>
-            <option value="Reservado">Reservado</option>
-          </select>
+          <select id="statusFilter"><option value="Todos">Todos os status</option><option value="Ocupado">Ocupado</option><option value="Reservado">Reservado</option></select>
         </div>
         <div id="characterList" class="grid"></div>
       </div>
@@ -368,38 +277,14 @@
     <section id="tab-regras" class="tab-panel">
       <div class="card-box">
         <h2>Regras</h2>
-        <div class="rule-item">
-          <h3>01. Respeito em primeiro lugar</h3>
-          <p>Respeite todos os integrantes do RPG. Brigas, provocações ofensivas, preconceito, perseguições ou qualquer tipo de constrangimento não serão tolerados. Problemas devem ser resolvidos com diálogo e, se necessário, com a administração.</p>
-        </div>
-        <div class="rule-item">
-          <h3>02. Não controle o personagem alheio</h3>
-          <p>Cada jogador é responsável exclusivamente pelo próprio personagem. Não determine ações, pensamentos, sentimentos ou reações de personagens de outros participantes sem autorização.</p>
-        </div>
-        <div class="rule-item">
-          <h3>03. Respeite o plot e a continuidade</h3>
-          <p>Alterações importantes na história, acontecimentos que afetem o universo ou mudanças significativas no passado dos personagens devem ser conversadas com a administração antes de serem introduzidas.</p>
-        </div>
-        <div class="rule-item">
-          <h3>04. Personagens e poderes</h3>
-          <p>Personagens originais são bem-vindos! Entretanto, habilidades, poderes e limitações devem ser equilibrados. Ninguém é invencível, onipotente ou imune às consequências de suas escolhas.</p>
-        </div>
-        <div class="rule-item">
-          <h3>05. Cuidado com o metagaming</h3>
-          <p>Seu personagem não sabe necessariamente aquilo que você sabe como jogador. Informações obtidas fora do RPG não devem ser utilizadas dentro da narrativa sem uma justificativa coerente.</p>
-        </div>
-        <div class="rule-item">
-          <h3>06. Organização e atividade</h3>
-          <p>Evite abandonar cenas sem aviso, monopolizar acontecimentos importantes ou deixar outros jogadores esperando indefinidamente. Caso precise se ausentar, comunique a administração.</p>
-        </div>
-        <div class="rule-item">
-          <h3>07. Liberdade criativa com responsabilidade</h3>
-          <p>Romances, rivalidades, conflitos, amizades e alianças são incentivados. Contudo, cenas sensíveis devem respeitar os limites dos envolvidos. Nenhum jogador é obrigado a desenvolver uma situação com a qual não se sinta confortável. Lembrando que, <strong>se vocês optarem por qualquer relação antes que ambos tenham menos de duas semanas ativos no RPG e por ventura o coleguinha for um fdp com seu personagem</strong>, isso é algo que você em off está assumindo o risco. Não iremos proibir romances, mas se o colega sair pegando geral, não iremos nos intrometer. Afinal, quem escolheu se arriscar em dois dias de RPG com relacionamento foram vocês, sem conhecer a pessoa ou sua índole.</p>
-        </div>
-        <div class="rule-item">
-          <h3>08. Decisões da administração</h3>
-          <p>A administração será responsável por organizar acontecimentos gerais, mediar conflitos e manter a coerência da narrativa. Dúvidas, sugestões e reclamações serão sempre bem-vindas, desde que apresentadas com respeito. Afinal, o RPG é algo que só existe se ambas as partes tiverem diálogo e ideias. Ou seja, se vocês têm alguma dinâmica ou algo que acreditam ser legal a ser incrementado, fiquem à vontade para falar com os ADMs responsáveis por essa atividade.</p>
-        </div>
+        <div class="rule-item"><h3>01. Respeito em primeiro lugar</h3><p>Respeite todos os integrantes do RPG. Brigas, provocações ofensivas, preconceito, perseguições ou qualquer tipo de constrangimento não serão tolerados. Problemas devem ser resolvidos com diálogo e, se necessário, com a administração.</p></div>
+        <div class="rule-item"><h3>02. Não controle o personagem alheio</h3><p>Cada jogador é responsável exclusivamente pelo próprio personagem. Não determine ações, pensamentos, sentimentos ou reações de personagens de outros participantes sem autorização.</p></div>
+        <div class="rule-item"><h3>03. Respeite o plot e a continuidade</h3><p>Alterações importantes na história, acontecimentos que afetem o universo ou mudanças significativas no passado dos personagens devem ser conversadas com a administração antes de serem introduzidas.</p></div>
+        <div class="rule-item"><h3>04. Personagens e poderes</h3><p>Personagens originais são bem-vindos! Entretanto, habilidades, poderes e limitações devem ser equilibrados. Ninguém é invencível, onipotente ou imune às consequências de suas escolhas.</p></div>
+        <div class="rule-item"><h3>05. Cuidado com o metagaming</h3><p>Seu personagem não sabe necessariamente aquilo que você sabe como jogador. Informações obtidas fora do RPG não devem ser utilizadas dentro da narrativa sem uma justificativa coerente.</p></div>
+        <div class="rule-item"><h3>06. Organização e atividade</h3><p>Evite abandonar cenas sem aviso, monopolizar acontecimentos importantes ou deixar outros jogadores esperando indefinidamente. Caso precise se ausentar, comunique a administração.</p></div>
+        <div class="rule-item"><h3>07. Liberdade criativa com responsabilidade</h3><p>Romances, rivalidades, conflitos, amizades e alianças são incentivados. Contudo, cenas sensíveis devem respeitar os limites dos envolvidos. Nenhum jogador é obrigado a desenvolver uma situação com a qual não se sinta confortável. Lembrando que, <strong>se vocês optarem por qualquer relação antes que ambos tenham menos de duas semanas ativos no RPG e por ventura o coleguinha for um fdp com seu personagem</strong>, isso é algo que você em off está assumindo o risco. Não iremos proibir romances, mas se o colega sair pegando geral, não iremos nos intrometer. Afinal, quem escolheu se arriscar em dois dias de RPG com relacionamento foram vocês, sem conhecer a pessoa ou sua índole.</p></div>
+        <div class="rule-item"><h3>08. Decisões da administração</h3><p>A administração será responsável por organizar acontecimentos gerais, mediar conflitos e manter a coerência da narrativa. Dúvidas, sugestões e reclamações serão sempre bem-vindas, desde que apresentadas com respeito. Afinal, o RPG é algo que só existe se ambas as partes tiverem diálogo e ideias. Ou seja, se vocês têm alguma dinâmica ou algo que acreditam ser legal a ser incrementado, fiquem à vontade para falar com os ADMs responsáveis por essa atividade.</p></div>
       </div>
     </section>
   </div>
@@ -421,69 +306,39 @@
   <script>
     function switchTab(tabName) {
       const names = ['faceclaims', 'enredo', 'regras'];
-      const btns = document.querySelectorAll('.nav-tabs .tab-btn');
-      btns.forEach((btn, idx) => {
-        btn.classList.toggle('active', names[idx] === tabName);
-      });
-      names.forEach((n) => {
-        const panel = document.getElementById('tab-' + n);
-        if (panel) panel.classList.toggle('active', n === tabName);
-      });
+      document.querySelectorAll('.nav-tabs .tab-btn').forEach((btn, i) => btn.classList.toggle('active', names[i] === tabName));
+      names.forEach(n => { const p = document.getElementById('tab-' + n); if (p) p.classList.toggle('active', n === tabName); });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function closeCharModal() {
-      const modal = document.getElementById('charModal');
-      if (modal) modal.classList.remove('open');
-    }
-    document.addEventListener('click', (e) => {
-      if (e.target && e.target.id === 'charModal') closeCharModal();
-    });
+    function closeCharModal() { const m = document.getElementById('charModal'); if (m) m.classList.remove('open'); }
+    document.addEventListener('click', e => { if (e.target && e.target.id === 'charModal') closeCharModal(); });
 
     (function initRiftCanvas() {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const canvas = document.getElementById('riftCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = 0, h = 0;
-      const sparks = [];
-
+      const canvas = document.getElementById('riftCanvas'); if (!canvas) return;
+      const ctx = canvas.getContext('2d'), sparks = [];
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.width = Math.floor(window.innerWidth * dpr);
-        h = canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.width = Math.floor(window.innerWidth * dpr); canvas.height = Math.floor(window.innerHeight * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-
       function seed() {
         sparks.length = 0;
         const count = Math.min(36, Math.max(14, Math.floor(window.innerWidth / 42)));
-        for (let i = 0; i < count; i++) {
-          sparks.push({
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
-            r: 1.1 + Math.random() * 2.2,
-            vy: -(0.18 + Math.random() * 0.45),
-            vx: (Math.random() - 0.5) * 0.32,
-            gold: Math.random() > 0.58,
-            alpha: 0.22 + Math.random() * 0.52,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
+        for (let i = 0; i < count; i++) sparks.push({
+          x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+          r: 1.1 + Math.random() * 2.2, vy: -(0.18 + Math.random() * 0.45), vx: (Math.random() - 0.5) * 0.32,
+          gold: Math.random() > 0.58, alpha: 0.22 + Math.random() * 0.52, phase: Math.random() * Math.PI * 2
+        });
       }
-
-      resize();
-      seed();
-      window.addEventListener('resize', () => { resize(); seed(); });
-
+      resize(); seed(); window.addEventListener('resize', () => { resize(); seed(); });
       function tick(t) {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         for (const s of sparks) {
-          s.y += s.vy;
-          s.x += s.vx + Math.sin(t * 0.001 + s.phase) * 0.14;
+          s.y += s.vy; s.x += s.vx + Math.sin(t * 0.001 + s.phase) * 0.14;
           if (s.y < -12) { s.y = window.innerHeight + 12; s.x = Math.random() * window.innerWidth; }
           const glow = s.alpha * (0.65 + 0.35 * Math.sin(t * 0.003 + s.phase));
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fillStyle = s.gold ? `rgba(245, 183, 0, ${glow})` : `rgba(225, 29, 46, ${glow})`;
           ctx.fill();
         }
@@ -495,9 +350,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBlr1VJejH5ozT4gmEKeNK3i1SndsZLRgY",
@@ -508,153 +361,110 @@
       appId: "1:663782741903:web:addaa9530901afa2945dfa",
       measurementId: "G-X3CF72T9TX"
     };
-
     const defaultCharacters = [
       { id: 'adm-1', name: 'Vaga ADM #1', faceclaim: 'Hwang Hyunjin', player: 'Théo (@adm_theo)', category: 'ADM', status: 'Ocupado', image: '' },
       { id: 'adm-2', name: 'Vaga ADM #2', faceclaim: 'Jeon Jungkook', player: 'Ariel (@adm_ariel)', category: 'ADM', status: 'Ocupado', image: '' },
       { id: 'adm-3', name: 'Vaga ADM #3', faceclaim: 'Kim Taehyung', player: 'Dory (@adm_dory)', category: 'ADM', status: 'Ocupado', image: '' },
       { id: 'adm-4', name: 'Vaga ADM #4', faceclaim: 'Lee Félix', player: 'Charlie (@adm_charlie)', category: 'ADM', status: 'Ocupado', image: '' }
     ];
-
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const colRef = collection(db, 'tng_characters');
 
-    let characters = [];
-    let seedAttempted = false;
-
-    const syncEl = document.getElementById('syncStatus');
-    const submitBtn = document.getElementById('submitBtn');
+    let characters = [], unsubscribeSnapshot = null, connectTimer = null;
+    const syncBar = document.getElementById('syncStatus'), syncText = document.getElementById('syncText');
+    const retrySyncBtn = document.getElementById('retrySyncBtn'), submitBtn = document.getElementById('submitBtn');
 
     function setSyncMessage(msg, mode = 'warn') {
-      syncEl.textContent = msg;
-      syncEl.classList.remove('error', 'ok');
-      if (mode === 'error') syncEl.classList.add('error');
-      if (mode === 'ok') syncEl.classList.add('ok');
+      syncText.textContent = msg;
+      syncBar.classList.remove('error', 'ok');
+      if (mode === 'error') syncBar.classList.add('error');
+      if (mode === 'ok') syncBar.classList.add('ok');
     }
-
+    function explainFirestoreError(err) {
+      const code = err && err.code ? err.code : '';
+      if (code === 'permission-denied') return 'Permissão negada no Firestore (permission-denied). Libere leitura/escrita em tng_characters nas Regras do Firebase.';
+      if (code === 'unavailable') return 'Banco indisponível ou sem rede (unavailable). Clique em Reconectar.';
+      return `Erro no Firestore (${code || err?.message || 'desconhecido'}).`;
+    }
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    async function seedOnceIfCollectionEmpty() {
-      if (seedAttempted) return;
-      seedAttempted = true;
-      try {
-        const snap = await getDocs(colRef);
-        if (snap.empty) {
-          for (const item of defaultCharacters) {
-            await setDoc(doc(colRef, item.id), item);
-          }
+    function startFirestoreSync() {
+      if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+      clearTimeout(connectTimer);
+      setSyncMessage('Conectando ao Firestore (the-next-generation-rpg)...', 'warn');
+      connectTimer = setTimeout(() => {
+        if (!syncBar.classList.contains('ok')) setSyncMessage('Conexão demorando. Confira se o Firestore existe no Console e clique em Reconectar.', 'error');
+      }, 9000);
+      unsubscribeSnapshot = onSnapshot(colRef, async (snapshot) => {
+        clearTimeout(connectTimer);
+        if (snapshot.empty) {
+          try {
+            const check = await getDocs(colRef);
+            if (check.empty) { for (const item of defaultCharacters) await setDoc(doc(colRef, item.id), item); return; }
+          } catch (seedErr) { setSyncMessage(explainFirestoreError(seedErr), 'error'); }
         }
-      } catch (err) {
-        setSyncMessage(`Firestore bloqueou leitura/escrita inicial (${err.code || err.message}). Veja as Regras.`, 'error');
-      }
+        characters = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        setSyncMessage(`Sincronizado em tempo real (${characters.length} personagem(ns) no banco).`, 'ok');
+        renderCharacters();
+      }, err => { clearTimeout(connectTimer); setSyncMessage(explainFirestoreError(err), 'error'); });
     }
+    retrySyncBtn.addEventListener('click', startFirestoreSync);
+    startFirestoreSync();
 
-    onSnapshot(colRef, (snapshot) => {
-      characters = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      setSyncMessage(`Sincronizado em tempo real (${characters.length} personagem(ns) no banco).`, 'ok');
-      renderCharacters();
-    }, (err) => {
-      setSyncMessage(`Erro ao ler Firestore (${err.code || err.message}). Confira as Regras do banco.`, 'error');
-    });
-
-    seedOnceIfCollectionEmpty();
-
-    function isFaceclaimTaken(faceclaimName, excludeId = null) {
-      const normalized = faceclaimName.trim().toLowerCase();
-      return characters.some(c => c.id !== excludeId && (c.faceclaim || '').trim().toLowerCase() === normalized);
+    function isFaceclaimTaken(name, excludeId = null) {
+      const n = name.trim().toLowerCase();
+      return characters.some(c => c.id !== excludeId && (c.faceclaim || '').trim().toLowerCase() === n);
     }
-
     function syncImageUrl(url) {
-      const val = url.trim();
-      document.getElementById('charImageData').value = val;
-      const preview = document.getElementById('imagePreview');
-      if (val) { preview.src = val; preview.style.display = 'block'; }
-      else { preview.style.display = 'none'; }
+      const val = url.trim(); document.getElementById('charImageData').value = val;
+      const p = document.getElementById('imagePreview'); p.src = val; p.style.display = val ? 'block' : 'none';
     }
-
-    document.getElementById('charImageUrl').addEventListener('input', (e) => syncImageUrl(e.target.value));
-
-    document.getElementById('charImageFile').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+    document.getElementById('charImageUrl').addEventListener('input', e => syncImageUrl(e.target.value));
+    document.getElementById('charImageFile').addEventListener('change', e => {
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxWidth = 360;
-          const scale = Math.min(maxWidth / img.width, 1);
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas'), scale = Math.min(360 / img.width, 1);
+          canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressedData = canvas.toDataURL('image/jpeg', 0.62);
-          if (compressedData.length > 750000) {
-            alert('Imagem muito grande. Use um link (URL) de imagem.');
-            return;
-          }
-          document.getElementById('charImageData').value = compressedData;
-          document.getElementById('charImageUrl').value = '';
-          const preview = document.getElementById('imagePreview');
-          preview.src = compressedData;
-          preview.style.display = 'block';
+          const data = canvas.toDataURL('image/jpeg', 0.62);
+          if (data.length > 750000) { alert('Imagem muito grande. Use um link (URL).'); return; }
+          document.getElementById('charImageData').value = data; document.getElementById('charImageUrl').value = '';
+          const p = document.getElementById('imagePreview'); p.src = data; p.style.display = 'block';
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('charForm').addEventListener('submit', async (event) => {
+    document.getElementById('charForm').addEventListener('submit', async event => {
       event.preventDefault();
       const existingId = document.getElementById('charId').value || null;
       const id = existingId || ('char-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
-      const name = document.getElementById('charName').value.trim();
-      const faceclaim = document.getElementById('charFaceclaim').value.trim();
-      const player = document.getElementById('charPlayer').value.trim();
-      const category = document.getElementById('charCategory').value;
-      const status = document.getElementById('charStatus').value;
-      const image = document.getElementById('charImageData').value;
-
-      if (isFaceclaimTaken(faceclaim, existingId)) {
-        alert(`O faceclaim "${faceclaim}" já está ocupado ou reservado!`);
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Salvando...';
-
+      const name = document.getElementById('charName').value.trim(), faceclaim = document.getElementById('charFaceclaim').value.trim();
+      const player = document.getElementById('charPlayer').value.trim(), category = document.getElementById('charCategory').value;
+      const status = document.getElementById('charStatus').value, image = document.getElementById('charImageData').value;
+      if (isFaceclaimTaken(faceclaim, existingId)) { alert(`O faceclaim "${faceclaim}" já está ocupado ou reservado!`); return; }
+      submitBtn.disabled = true; submitBtn.textContent = 'Salvando...';
       try {
         await setDoc(doc(colRef, id), { id, name, faceclaim, player, category, status, image });
-        event.target.reset();
-        document.getElementById('charId').value = '';
-        document.getElementById('charImageData').value = '';
-        document.getElementById('imagePreview').style.display = 'none';
-        document.getElementById('formTitle').textContent = 'Cadastrar / Reservar Personagem';
-        document.getElementById('searchInput').value = '';
-        document.getElementById('statusFilter').value = 'Todos';
+        event.target.reset(); document.getElementById('charId').value = ''; document.getElementById('charImageData').value = '';
+        document.getElementById('imagePreview').style.display = 'none'; document.getElementById('formTitle').textContent = 'Cadastrar / Reservar Personagem';
+        document.getElementById('searchInput').value = ''; document.getElementById('statusFilter').value = 'Todos';
         setSyncMessage(`Salvo no Firebase: ${name} (${status}).`, 'ok');
-      } catch (err) {
-        setSyncMessage(`Falha ao salvar (${err.code || err.message}). Verifique as Regras do Firestore.`, 'error');
-        alert(`Erro ao salvar: ${err.code || err.message}`);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Salvar Personagem';
-      }
+      } catch (err) { const msg = explainFirestoreError(err); setSyncMessage(msg, 'error'); alert(msg); }
+      finally { submitBtn.disabled = false; submitBtn.textContent = 'Salvar Personagem'; }
     });
 
-    window.openCharacterModal = (id) => {
-      const char = characters.find(c => c.id === id);
-      if (!char) return;
+    window.openCharacterModal = id => {
+      const char = characters.find(c => c.id === id); if (!char) return;
       const img = document.getElementById('modalImg');
-      if (char.image) { img.src = char.image; img.alt = char.name || ''; img.style.display = 'block'; }
-      else { img.style.display = 'none'; }
+      if (char.image) { img.src = char.image; img.alt = char.name || ''; img.style.display = 'block'; } else img.style.display = 'none';
       document.getElementById('modalName').textContent = char.name || '';
       document.getElementById('modalFaceclaim').textContent = char.faceclaim || '';
       document.getElementById('modalPlayer').textContent = char.player || '';
@@ -662,24 +472,41 @@
       document.getElementById('modalStatus').textContent = char.status || 'Ocupado';
       document.getElementById('charModal').classList.add('open');
     };
-
-    window.editCharacter = (id) => {
-      const char = characters.find(c => c.id === id);
-      if (!char) return;
+    window.editCharacter = id => {
+      const char = characters.find(c => c.id === id); if (!char) return;
       switchTab('faceclaims');
-      document.getElementById('charId').value = char.id;
-      document.getElementById('charName').value = char.name || '';
-      document.getElementById('charFaceclaim').value = char.faceclaim || '';
-      document.getElementById('charPlayer').value = char.player || '';
-      document.getElementById('charCategory').value = char.category || 'Herói';
-      document.getElementById('charStatus').value = char.status || 'Ocupado';
+      document.getElementById('charId').value = char.id; document.getElementById('charName').value = char.name || '';
+      document.getElementById('charFaceclaim').value = char.faceclaim || ''; document.getElementById('charPlayer').value = char.player || '';
+      document.getElementById('charCategory').value = char.category || 'Herói'; document.getElementById('charStatus').value = char.status || 'Ocupado';
       document.getElementById('charImageData').value = char.image || '';
       document.getElementById('charImageUrl').value = (char.image || '').startsWith('http') ? char.image : '';
-      const preview = document.getElementById('imagePreview');
-      if (char.image) { preview.src = char.image; preview.style.display = 'block'; }
-      else { preview.style.display = 'none'; }
+      const p = document.getElementById('imagePreview'); p.src = char.image || ''; p.style.display = char.image ? 'block' : 'none';
       document.getElementById('formTitle').textContent = 'Editando: ' + char.name;
     };
+    window.deleteCharacter = async id => {
+      if (!confirm('Tem certeza que deseja remover este personagem?')) return;
+      try { await deleteDoc(doc(colRef, id)); setSyncMessage('Personagem removido do banco compartilhado.', 'ok'); }
+      catch (err) { setSyncMessage(explainFirestoreError(err), 'error'); }
+    };
 
-    window.deleteCharacter = async (id) => {
-      if (!confirm('
+    function renderCharacters() {
+      try {
+        const q = document.getElementById('searchInput').value.toLowerCase(), st = document.getElementById('statusFilter').value;
+        const listEl = document.getElementById('characterList'); listEl.innerHTML = '';
+        characters.filter(c => ((c.name || '').toLowerCase().includes(q) || (c.faceclaim || '').toLowerCase().includes(q) || (c.player || '').toLowerCase().includes(q)) && (st === 'Todos' || c.status === st))
+          .forEach((char, idx) => {
+            const card = document.createElement('div'); card.className = 'character-card'; card.style.setProperty('--i', Math.min(idx, 12));
+            const safeName = escapeHtml(char.name), safeFaceclaim = escapeHtml(char.faceclaim), safePlayer = escapeHtml(char.player);
+            const safeCategory = escapeHtml(char.category), safeStatus = escapeHtml(char.status || 'Ocupado'), safeId = escapeHtml(char.id);
+            const initial = safeName.charAt(0).toUpperCase() || '?';
+            const imgTag = char.image ? `<img src="${escapeHtml(char.image)}" alt="${safeName}" onerror="this.style.display='none'">` : `<div class="placeholder">${initial}</div>`;
+            card.innerHTML = `<div class="card-img" onclick="openCharacterModal('${safeId}')">${imgTag}<span class="status-badge ${safeStatus.toLowerCase()}">${safeStatus}</span></div><div class="card-info"><h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3><p><strong>Faceclaim:</strong> ${safeFaceclaim}</p><p><strong>Jogador:</strong> ${safePlayer}</p><p><strong>Categoria:</strong> ${safeCategory}</p><div class="card-actions"><button onclick="editCharacter('${safeId}')">Editar</button><button class="del" onclick="deleteCharacter('${safeId}')">Remover</button></div></div>`;
+            listEl.appendChild(card);
+          });
+      } catch (err) { setSyncMessage(`Erro ao renderizar cards: ${err.message}`, 'error'); }
+    }
+    document.getElementById('searchInput').addEventListener('input', renderCharacters);
+    document.getElementById('statusFilter').addEventListener('change', renderCharacters);
+  </script>
+</body>
+</html>

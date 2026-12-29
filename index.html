@@ -20,12 +20,46 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at top, rgba(225, 29, 46, 0.22), transparent 45%),
+        radial-gradient(circle at 18% 0%, rgba(225, 29, 46, 0.28), transparent 46%),
+        radial-gradient(circle at 85% 12%, rgba(245, 183, 0, 0.12), transparent 42%),
         var(--bg);
       color: var(--text);
       padding: 18px 14px 40px;
+      overflow-x: hidden;
     }
-    .container { max-width: 980px; margin: 0 auto; }
+    #riftCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+    .container { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; }
+
+    @keyframes borderPulse {
+      0%, 100% {
+        border-color: rgba(245, 183, 0, 0.75);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), 0 0 0 rgba(225, 29, 46, 0);
+      }
+      50% {
+        border-color: rgba(255, 224, 102, 1);
+        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65), 0 0 26px rgba(225, 29, 46, 0.35);
+      }
+    }
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      60%, 100% { transform: translateX(260%) skewX(-18deg); }
+    }
 
     header {
       position: relative;
@@ -34,8 +68,19 @@
       overflow: hidden;
       text-align: center;
       border: 2px solid rgba(245, 183, 0, 0.85);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      animation: borderPulse 4.2s ease-in-out infinite;
       margin-bottom: 16px;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 36%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 235, 170, 0.16), transparent);
+      animation: sheenSweep 6.5s ease-in-out infinite;
+      pointer-events: none;
     }
     .banner-wrap {
       position: relative;
@@ -43,14 +88,31 @@
       aspect-ratio: 21 / 8;
       min-height: 175px;
       max-height: 360px;
-      background: #7f0d18;
+      background: linear-gradient(145deg, #290509 0%, var(--accent-dark) 52%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .banner-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.8s ease;
     }
+    header:hover .banner-wrap img { transform: scale(1.025); }
+    .banner-wrap.broken img { display: none; }
+    .banner-fallback {
+      display: none;
+      padding: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 4vw, 2.3rem);
+      color: #fff;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+    }
+    .banner-wrap.broken .banner-fallback { display: block; }
     .banner-wrap::after {
       content: "";
       position: absolute;
@@ -80,48 +142,46 @@
     .tag {
       font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
       background: rgba(11, 11, 14, 0.65); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .tag:hover { transform: translateY(-2px); border-color: var(--gold); }
 
     .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
     .tab-btn {
       padding: 12px 10px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
+    .tab-btn:active { transform: scale(0.97); }
     .tab-btn.active {
       background: linear-gradient(135deg, var(--accent), #9e111e);
       color: #fff; border-color: var(--gold); box-shadow: 0 6px 18px rgba(225, 29, 46, 0.35);
     }
 
     section.tab-panel { display: none; }
-    section.tab-panel.active { display: block; }
+    section.tab-panel.active { display: block; animation: tabEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .card-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px; margin-bottom: 18px;
+      background: rgba(20, 20, 26, 0.92); backdrop-filter: blur(6px);
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
     h2 { margin: 0 0 14px; font-size: 1.25rem; color: var(--gold); }
     p.prose { margin: 0 0 13px; line-height: 1.66; color: #e8e8f0; font-size: 0.96rem; }
     p.prose em { color: #ffe082; font-style: italic; }
     .quote-highlight {
-      margin: 16px 0 0;
-      padding: 14px 16px;
-      border-left: 4px solid var(--gold);
-      background: rgba(245, 183, 0, 0.08);
-      border-radius: 0 12px 12px 0;
-      font-style: italic;
-      color: #ffe89e;
-      font-weight: 600;
+      margin: 16px 0 0; padding: 14px 16px; border-left: 4px solid var(--gold);
+      background: rgba(245, 183, 0, 0.08); border-radius: 0 12px 12px 0;
+      font-style: italic; color: #ffe89e; font-weight: 600;
     }
 
     .rule-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .rule-item:hover { transform: translateX(4px); border-left-color: var(--gold); }
     .rule-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--gold); letter-spacing: 0.3px; }
     .rule-item p { margin: 0; font-size: 0.93rem; line-height: 1.58; color: #e4e4ec; }
 
@@ -139,11 +199,15 @@
     input, select, button {
       width: 100%; padding: 11px 13px; border-radius: 10px;
       border: 1px solid var(--border); background: #101015; color: var(--text); font-size: 0.94rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
     button.primary {
       background: linear-gradient(135deg, var(--accent), #a6111e);
       color: #fff; border: 1px solid rgba(245, 183, 0, 0.45); font-weight: 700; cursor: pointer; padding: 13px;
     }
+    button.primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+    button.primary:active:not(:disabled) { transform: scale(0.985); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .preview-wrap { display: flex; align-items: center; gap: 12px; }
@@ -154,9 +218,20 @@
     .filters select { flex: 1; min-width: 140px; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
-    .character-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .card-img { position: relative; height: 235px; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .character-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 45ms);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .character-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(245, 183, 0, 0.8);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48), 0 0 16px rgba(225, 29, 46, 0.22);
+    }
+    .card-img { position: relative; height: 235px; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .character-card:hover .card-img img { transform: scale(1.045); }
     .placeholder { font-size: 3.1rem; font-weight: 900; color: var(--gold); }
     .status-badge {
       position: absolute; top: 9px; right: 9px; padding: 4px 9px; border-radius: 999px;
@@ -168,26 +243,39 @@
     .card-info p { margin: 3px 0; font-size: 0.84rem; color: var(--muted); }
     .card-actions { display: flex; gap: 6px; margin-top: 11px; }
     .card-actions button { padding: 7px; font-size: 0.8rem; cursor: pointer; background: #262632; border: 1px solid var(--border); }
+    .card-actions button:hover { border-color: var(--gold); }
     .card-actions button.del { color: #ff7a7a; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; animation: tabEnter 0.2s ease; }
     .modal-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--gold); border-radius: 16px; overflow: hidden; }
     .modal-card img { width: 100%; max-height: 330px; object-fit: cover; display: block; }
     .modal-body { padding: 16px; }
     .modal-body h3 { margin: 0 0 8px; color: var(--gold); font-size: 1.25rem; }
     .modal-body p { margin: 4px 0; color: var(--muted); font-size: 0.92rem; }
     .modal-close { margin-top: 14px; background: var(--accent); color: #fff; border: none; font-weight: 700; cursor: pointer; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #riftCanvas { display: none; }
+      header, header::after, section.tab-panel.active, .character-card, .modal-backdrop.open { animation: none; }
+      .banner-wrap img, .card-img img, .character-card, .rule-item, .tag { transition: none; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="riftCanvas" aria-hidden="true"></canvas>
   <div class="container">
     <header>
-      <div class="banner-wrap">
-        <img src="./banner.jpg" alt="Banner oficial de The Next Generation" />
+      <div class="banner-wrap" id="bannerWrap">
+        <img
+          src="./banner.jpg"
+          alt="Banner oficial de The Next Generation"
+          onerror="document.getElementById('bannerWrap').classList.add('broken')"
+        />
+        <div class="banner-fallback">The Next Generation</div>
       </div>
       <div class="header-meta">
         <div class="kicker">Status: Iniciado • All Genders</div>
@@ -350,6 +438,59 @@
     document.addEventListener('click', (e) => {
       if (e.target && e.target.id === 'charModal') closeCharModal();
     });
+
+    (function initRiftCanvas() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('riftCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const sparks = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = Math.floor(window.innerWidth * dpr);
+        h = canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function seed() {
+        sparks.length = 0;
+        const count = Math.min(36, Math.max(14, Math.floor(window.innerWidth / 42)));
+        for (let i = 0; i < count; i++) {
+          sparks.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: 1.1 + Math.random() * 2.2,
+            vy: -(0.18 + Math.random() * 0.45),
+            vx: (Math.random() - 0.5) * 0.32,
+            gold: Math.random() > 0.58,
+            alpha: 0.22 + Math.random() * 0.52,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      resize();
+      seed();
+      window.addEventListener('resize', () => { resize(); seed(); });
+
+      function tick(t) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const s of sparks) {
+          s.y += s.vy;
+          s.x += s.vx + Math.sin(t * 0.001 + s.phase) * 0.14;
+          if (s.y < -12) { s.y = window.innerHeight + 12; s.x = Math.random() * window.innerWidth; }
+          const glow = s.alpha * (0.65 + 0.35 * Math.sin(t * 0.003 + s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.gold ? `rgba(245, 183, 0, ${glow})` : `rgba(225, 29, 46, ${glow})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
   </script>
 
   <script type="module">
@@ -541,70 +682,4 @@
     };
 
     window.deleteCharacter = async (id) => {
-      if (!confirm('Tem certeza que deseja remover este personagem?')) return;
-      try {
-        await deleteDoc(doc(colRef, id));
-        setSyncMessage('Personagem removido do banco compartilhado.', 'ok');
-      } catch (err) {
-        setSyncMessage(`Erro ao remover (${err.code || err.message}).`, 'error');
-      }
-    };
-
-    function renderCharacters() {
-      try {
-        const q = document.getElementById('searchInput').value.toLowerCase();
-        const st = document.getElementById('statusFilter').value;
-        const listEl = document.getElementById('characterList');
-        listEl.innerHTML = '';
-
-        const filtered = characters.filter(char => {
-          const matchesSearch =
-            (char.name || '').toLowerCase().includes(q) ||
-            (char.faceclaim || '').toLowerCase().includes(q) ||
-            (char.player || '').toLowerCase().includes(q);
-          const matchesStatus = st === 'Todos' || char.status === st;
-          return matchesSearch && matchesStatus;
-        });
-
-        filtered.forEach(char => {
-          const card = document.createElement('div');
-          card.className = 'character-card';
-          const safeName = escapeHtml(char.name);
-          const safeFaceclaim = escapeHtml(char.faceclaim);
-          const safePlayer = escapeHtml(char.player);
-          const safeCategory = escapeHtml(char.category);
-          const safeStatus = escapeHtml(char.status || 'Ocupado');
-          const safeId = escapeHtml(char.id);
-          const initial = safeName.charAt(0).toUpperCase() || '?';
-          const imgTag = char.image
-            ? `<img src="${escapeHtml(char.image)}" alt="${safeName}" onerror="this.style.display='none'">`
-            : `<div class="placeholder">${initial}</div>`;
-
-          card.innerHTML = `
-            <div class="card-img" onclick="openCharacterModal('${safeId}')">
-              ${imgTag}
-              <span class="status-badge ${safeStatus.toLowerCase()}">${safeStatus}</span>
-            </div>
-            <div class="card-info">
-              <h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3>
-              <p><strong>Faceclaim:</strong> ${safeFaceclaim}</p>
-              <p><strong>Jogador:</strong> ${safePlayer}</p>
-              <p><strong>Categoria:</strong> ${safeCategory}</p>
-              <div class="card-actions">
-                <button onclick="editCharacter('${safeId}')">Editar</button>
-                <button class="del" onclick="deleteCharacter('${safeId}')">Remover</button>
-              </div>
-            </div>
-          `;
-          listEl.appendChild(card);
-        });
-      } catch (err) {
-        setSyncMessage(`Erro ao renderizar cards: ${err.message}`, 'error');
-      }
-    }
-
-    document.getElementById('searchInput').addEventListener('input', renderCharacters);
-    document.getElementById('statusFilter').addEventListener('change', renderCharacters);
-  </script>
-</body>
-</html>
+      if (!confirm('

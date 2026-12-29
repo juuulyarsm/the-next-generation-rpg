@@ -1,0 +1,163 @@
+// 1. Dados iniciais (ADMs já ocupados)
+const defaultCharacters = [
+  {
+    id: 'adm-1',
+    name: 'Théo',
+    faceclaim: 'Hwang Hyunjin',
+    player: '@adm_theo',
+    category: 'ADM',
+    status: 'Ocupado',
+    image: '' // Cole a URL ou faça upload pelo site
+  },
+  {
+    id: 'adm-2',
+    name: 'Ariel',
+    faceclaim: 'Jeon Jungkook',
+    player: '@adm_ariel',
+    category: 'ADM',
+    status: 'Ocupado',
+    image: ''
+  },
+  {
+    id: 'adm-3',
+    name: 'Dory',
+    faceclaim: 'Kim Taehyung',
+    player: '@adm_dory',
+    category: 'ADM',
+    status: 'Ocupado',
+    image: ''
+  },
+  {
+    id: 'adm-4',
+    name: 'Charlie',
+    faceclaim: 'Lee Félix',
+    player: '@adm_charlie',
+    category: 'ADM',
+    status: 'Ocupado',
+    image: ''
+  }
+];
+
+let characters = JSON.parse(localStorage.getItem('tng_characters')) || [...defaultCharacters];
+
+// 2. Salvar no navegador
+function saveData() {
+  localStorage.setItem('tng_characters', JSON.stringify(characters));
+}
+
+// 3. Verificar se o Faceclaim já está em uso (evita duplicidade)
+function isFaceclaimTaken(faceclaimName, excludeId = null) {
+  const normalized = faceclaimName.trim().toLowerCase();
+  return characters.some(
+    char => char.id !== excludeId && char.faceclaim.trim().toLowerCase() === normalized
+  );
+}
+
+// 4. Cadastrar ou editar personagem
+function saveCharacter(event) {
+  event.preventDefault();
+
+  const id = document.getElementById('charId').value;
+  const name = document.getElementById('charName').value.trim();
+  const faceclaim = document.getElementById('charFaceclaim').value.trim();
+  const player = document.getElementById('charPlayer').value.trim();
+  const category = document.getElementById('charCategory').value;
+  const status = document.getElementById('charStatus').value;
+  const image = document.getElementById('charImageData').value; // URL ou Base64
+
+  if (isFaceclaimTaken(faceclaim, id || null)) {
+    alert(`O faceclaim "${faceclaim}" já está ocupado ou reservado!`);
+    return;
+  }
+
+  if (id) {
+    // Editar existente
+    const index = characters.findIndex(c => c.id === id);
+    if (index !== -1) {
+      characters[index] = { id, name, faceclaim, player, category, status, image };
+    }
+  } else {
+    // Novo cadastro
+    characters.push({
+      id: 'char-' + Date.now(),
+      name,
+      faceclaim,
+      player,
+      category,
+      status,
+      image
+    });
+  }
+
+  saveData();
+  renderCharacters();
+  event.target.reset();
+}
+
+// 5. Upload e compressão de imagem (para não deixar o site pesado)
+function handleImageUpload(fileInput) {
+  const file = fileInput.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement('canvas');
+      const maxWidth = 600;
+      const scale = Math.min(maxWidth / img.width, 1);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      // Converte para Base64 comprimido
+      const compressedData = canvas.toDataURL('image/jpeg', 0.8);
+      document.getElementById('charImageData').value = compressedData;
+      document.getElementById('imagePreview').src = compressedData;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// 6. Filtrar e renderizar a lista
+function renderCharacters(searchQuery = '', statusFilter = 'Todos') {
+  const listEl = document.getElementById('characterList');
+  listEl.innerHTML = '';
+
+  const filtered = characters.filter(char => {
+    const matchesSearch =
+      char.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      char.faceclaim.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      char.player.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesStatus = statusFilter === 'Todos' || char.status === statusFilter;
+    return matchesSearch && matchesStatus;
+  });
+
+  filtered.forEach(char => {
+    const card = document.createElement('div');
+    card.className = 'character-card';
+    card.innerHTML = `
+      <div class="card-img">
+        ${char.image
+          ? `<img src="${char.image}" alt="${char.name}">`
+          : `<div class="placeholder">${char.name.charAt(0).toUpperCase()}</div>`
+        }
+        <span class="status-badge ${char.status.toLowerCase()}">${char.status}</span>
+      </div>
+      <div class="card-info">
+        <h3>${char.name}</h3>
+        <p><strong>Faceclaim:</strong> ${char.faceclaim}</p>
+        <p><strong>Jogador:</strong> ${char.player}</p>
+        <p><strong>Categoria:</strong> ${char.category}</p>
+      </div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+
+// Inicializa a lista ao abrir a página
+document.addEventListener('DOMContentLoaded', () => renderCharacters());

@@ -28,7 +28,6 @@
     .container { max-width: 980px; margin: 0 auto; }
 
     header {
-      position: relative;
       background: linear-gradient(145deg, #290509 0%, var(--accent-dark) 48%, var(--accent) 100%);
       padding: 28px 20px 24px;
       border-radius: 20px;
@@ -56,172 +55,84 @@
       text-transform: uppercase;
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
     }
-    header p {
-      margin: 8px 0 14px;
-      color: #ffe89e;
-      font-weight: 600;
-      font-size: 0.96rem;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-    }
+    header p { margin: 8px 0 14px; color: #ffe89e; font-weight: 600; font-size: 0.96rem; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
     .tag {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(11, 11, 14, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(11, 11, 14, 0.65); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
     }
 
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
     .tab-btn {
-      padding: 12px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: 0.18s ease;
+      padding: 12px 10px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.92rem; cursor: pointer;
     }
     .tab-btn.active {
       background: linear-gradient(135deg, var(--accent), #9e111e);
-      color: #fff;
-      border-color: var(--gold);
-      box-shadow: 0 6px 18px rgba(225, 29, 46, 0.35);
+      color: #fff; border-color: var(--gold); box-shadow: 0 6px 18px rgba(225, 29, 46, 0.35);
     }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    section.tab-panel { display: none; }
+    section.tab-panel.active { display: block; }
 
     .card-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 18px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.2rem;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--gold); }
     h3.sub { margin: 18px 0 8px; font-size: 1rem; color: #fff; }
     p.prose { margin: 0 0 12px; line-height: 1.62; color: #e4e4ec; font-size: 0.95rem; }
     ul.rules-list { margin: 0; padding-left: 20px; display: grid; gap: 9px; color: #e4e4ec; line-height: 1.55; }
     .lore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
     .lore-tile {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--gold); border-radius: 12px; padding: 14px;
     }
     .lore-tile strong { display: block; color: var(--gold); margin-bottom: 6px; font-size: 0.95rem; }
     .lore-tile span { color: var(--muted); font-size: 0.88rem; line-height: 1.5; display: block; }
 
     .sync-status {
-      font-size: 0.84rem;
-      color: #ffe082;
-      background: rgba(245, 183, 0, 0.09);
-      border: 1px solid rgba(245, 183, 0, 0.32);
-      padding: 9px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      word-break: break-word;
+      font-size: 0.84rem; color: #ffe082; background: rgba(245, 183, 0, 0.09);
+      border: 1px solid rgba(245, 183, 0, 0.32); padding: 9px 12px; border-radius: 10px;
+      margin-bottom: 14px; word-break: break-word;
     }
-    .sync-status.error {
-      color: #ff9494;
-      background: rgba(225, 29, 46, 0.14);
-      border-color: rgba(225, 29, 46, 0.5);
-      font-weight: 600;
-    }
-    .sync-status.ok {
-      color: #8bf5a8;
-      background: rgba(46, 204, 113, 0.11);
-      border-color: rgba(46, 204, 113, 0.38);
-      font-weight: 600;
-    }
+    .sync-status.error { color: #ff9494; background: rgba(225, 29, 46, 0.14); border-color: rgba(225, 29, 46, 0.5); font-weight: 600; }
+    .sync-status.ok { color: #8bf5a8; background: rgba(46, 204, 113, 0.11); border-color: rgba(46, 204, 113, 0.38); font-weight: 600; }
 
     form { display: grid; gap: 10px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
     input, select, button {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #101015;
-      color: var(--text);
-      font-size: 0.94rem;
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: #101015; color: var(--text); font-size: 0.94rem;
     }
-    input:focus, select:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
     button.primary {
       background: linear-gradient(135deg, var(--accent), #a6111e);
-      color: #fff;
-      border: 1px solid rgba(245, 183, 0, 0.45);
-      font-weight: 700;
-      cursor: pointer;
-      padding: 13px;
+      color: #fff; border: 1px solid rgba(245, 183, 0, 0.45); font-weight: 700; cursor: pointer; padding: 13px;
     }
-    button.primary:hover:not(:disabled) { filter: brightness(1.08); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .preview-wrap { display: flex; align-items: center; gap: 12px; }
-    #imagePreview {
-      width: 64px; height: 64px; object-fit: cover; border-radius: 10px;
-      border: 1px solid var(--gold); display: none;
-    }
+    #imagePreview { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--gold); display: none; }
 
     .filters { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .filters input { flex: 2; min-width: 190px; }
     .filters select { flex: 1; min-width: 140px; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
-    .character-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .character-card:hover { transform: translateY(-3px); border-color: rgba(245, 183, 0, 0.65); }
-    .card-img {
-      position: relative;
-      height: 235px;
-      background: linear-gradient(180deg, #1b1b24, #0e0e13);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+    .character-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .card-img { position: relative; height: 235px; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .card-img img { width: 100%; height: 100%; object-fit: cover; }
     .placeholder { font-size: 3.1rem; font-weight: 900; color: var(--gold); }
     .status-badge {
-      position: absolute; top: 9px; right: 9px; padding: 4px 9px;
-      border-radius: 999px; font-size: 0.7rem; font-weight: 800;
-      background: var(--accent); color: #fff; text-transform: uppercase;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      position: absolute; top: 9px; right: 9px; padding: 4px 9px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; background: var(--accent); color: #fff; text-transform: uppercase;
     }
     .status-badge.reservado { background: var(--gold); color: #111; }
     .card-info { padding: 12px 13px 14px; }
     .card-info h3 { margin: 0 0 6px; font-size: 1.06rem; cursor: pointer; }
     .card-info p { margin: 3px 0; font-size: 0.84rem; color: var(--muted); }
-    .card-info strong { color: #e8e8f0; }
     .card-actions { display: flex; gap: 6px; margin-top: 11px; }
     .card-actions button { padding: 7px; font-size: 0.8rem; cursor: pointer; background: #262632; border: 1px solid var(--border); }
     .card-actions button.del { color: #ff7a7a; }
@@ -231,15 +142,11 @@
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%; max-width: 420px; background: var(--surface);
-      border: 1px solid var(--gold); border-radius: 16px; overflow: hidden;
-    }
+    .modal-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--gold); border-radius: 16px; overflow: hidden; }
     .modal-card img { width: 100%; max-height: 330px; object-fit: cover; display: block; }
     .modal-body { padding: 16px; }
     .modal-body h3 { margin: 0 0 8px; color: var(--gold); font-size: 1.25rem; }
     .modal-body p { margin: 4px 0; color: var(--muted); font-size: 0.92rem; }
-    .modal-body strong { color: var(--text); }
     .modal-close { margin-top: 14px; background: var(--accent); color: #fff; border: none; font-weight: 700; cursor: pointer; }
   </style>
 </head>
@@ -260,9 +167,9 @@
     </header>
 
     <nav class="nav-tabs" aria-label="Seções do RPG">
-      <button type="button" class="tab-btn active" data-tab="faceclaims">Faceclaims</button>
-      <button type="button" class="tab-btn" data-tab="enredo">Enredo</button>
-      <button type="button" class="tab-btn" data-tab="regras">Regras</button>
+      <button type="button" class="tab-btn active" onclick="switchTab('faceclaims')">Faceclaims</button>
+      <button type="button" class="tab-btn" onclick="switchTab('enredo')">Enredo</button>
+      <button type="button" class="tab-btn" onclick="switchTab('regras')">Regras</button>
     </nav>
 
     <section id="tab-faceclaims" class="tab-panel active">
@@ -370,10 +277,32 @@
         <p><strong>Jogador:</strong> <span id="modalPlayer"></span></p>
         <p><strong>Categoria:</strong> <span id="modalCategory"></span></p>
         <p><strong>Status:</strong> <span id="modalStatus"></span></p>
-        <button type="button" id="modalCloseBtn" class="modal-close">Fechar</button>
+        <button type="button" class="modal-close" onclick="closeCharModal()">Fechar</button>
       </div>
     </div>
   </div>
+
+  <script>
+    function switchTab(tabName) {
+      const names = ['faceclaims', 'enredo', 'regras'];
+      const btns = document.querySelectorAll('.nav-tabs .tab-btn');
+      btns.forEach((btn, idx) => {
+        btn.classList.toggle('active', names[idx] === tabName);
+      });
+      names.forEach((n) => {
+        const panel = document.getElementById('tab-' + n);
+        if (panel) panel.classList.toggle('active', n === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function closeCharModal() {
+      const modal = document.getElementById('charModal');
+      if (modal) modal.classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'charModal') closeCharModal();
+    });
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -407,14 +336,6 @@
 
     const syncEl = document.getElementById('syncStatus');
     const submitBtn = document.getElementById('submitBtn');
-
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
-      });
-    });
 
     function setSyncMessage(msg, mode = 'warn') {
       syncEl.textContent = msg;
@@ -532,4 +453,110 @@
         setSyncMessage(`Salvo no Firebase: ${name} (${status}).`, 'ok');
       } catch (err) {
         setSyncMessage(`Falha ao salvar (${err.code || err.message}). Verifique as Regras do Firestore.`, 'error');
-        alert(`Erro ao salvar:
+        alert(`Erro ao salvar: ${err.code || err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Salvar Personagem';
+      }
+    });
+
+    window.openCharacterModal = (id) => {
+      const char = characters.find(c => c.id === id);
+      if (!char) return;
+      const img = document.getElementById('modalImg');
+      if (char.image) { img.src = char.image; img.alt = char.name || ''; img.style.display = 'block'; }
+      else { img.style.display = 'none'; }
+      document.getElementById('modalName').textContent = char.name || '';
+      document.getElementById('modalFaceclaim').textContent = char.faceclaim || '';
+      document.getElementById('modalPlayer').textContent = char.player || '';
+      document.getElementById('modalCategory').textContent = char.category || '';
+      document.getElementById('modalStatus').textContent = char.status || 'Ocupado';
+      document.getElementById('charModal').classList.add('open');
+    };
+
+    window.editCharacter = (id) => {
+      const char = characters.find(c => c.id === id);
+      if (!char) return;
+      switchTab('faceclaims');
+      document.getElementById('charId').value = char.id;
+      document.getElementById('charName').value = char.name || '';
+      document.getElementById('charFaceclaim').value = char.faceclaim || '';
+      document.getElementById('charPlayer').value = char.player || '';
+      document.getElementById('charCategory').value = char.category || 'Herói';
+      document.getElementById('charStatus').value = char.status || 'Ocupado';
+      document.getElementById('charImageData').value = char.image || '';
+      document.getElementById('charImageUrl').value = (char.image || '').startsWith('http') ? char.image : '';
+      const preview = document.getElementById('imagePreview');
+      if (char.image) { preview.src = char.image; preview.style.display = 'block'; }
+      else { preview.style.display = 'none'; }
+      document.getElementById('formTitle').textContent = 'Editando: ' + char.name;
+    };
+
+    window.deleteCharacter = async (id) => {
+      if (!confirm('Tem certeza que deseja remover este personagem?')) return;
+      try {
+        await deleteDoc(doc(colRef, id));
+        setSyncMessage('Personagem removido do banco compartilhado.', 'ok');
+      } catch (err) {
+        setSyncMessage(`Erro ao remover (${err.code || err.message}).`, 'error');
+      }
+    };
+
+    function renderCharacters() {
+      try {
+        const q = document.getElementById('searchInput').value.toLowerCase();
+        const st = document.getElementById('statusFilter').value;
+        const listEl = document.getElementById('characterList');
+        listEl.innerHTML = '';
+
+        const filtered = characters.filter(char => {
+          const matchesSearch =
+            (char.name || '').toLowerCase().includes(q) ||
+            (char.faceclaim || '').toLowerCase().includes(q) ||
+            (char.player || '').toLowerCase().includes(q);
+          const matchesStatus = st === 'Todos' || char.status === st;
+          return matchesSearch && matchesStatus;
+        });
+
+        filtered.forEach(char => {
+          const card = document.createElement('div');
+          card.className = 'character-card';
+          const safeName = escapeHtml(char.name);
+          const safeFaceclaim = escapeHtml(char.faceclaim);
+          const safePlayer = escapeHtml(char.player);
+          const safeCategory = escapeHtml(char.category);
+          const safeStatus = escapeHtml(char.status || 'Ocupado');
+          const safeId = escapeHtml(char.id);
+          const initial = safeName.charAt(0).toUpperCase() || '?';
+          const imgTag = char.image
+            ? `<img src="${escapeHtml(char.image)}" alt="${safeName}" onerror="this.style.display='none'">`
+            : `<div class="placeholder">${initial}</div>`;
+
+          card.innerHTML = `
+            <div class="card-img" onclick="openCharacterModal('${safeId}')">
+              ${imgTag}
+              <span class="status-badge ${safeStatus.toLowerCase()}">${safeStatus}</span>
+            </div>
+            <div class="card-info">
+              <h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3>
+              <p><strong>Faceclaim:</strong> ${safeFaceclaim}</p>
+              <p><strong>Jogador:</strong> ${safePlayer}</p>
+              <p><strong>Categoria:</strong> ${safeCategory}</p>
+              <div class="card-actions">
+                <button onclick="editCharacter('${safeId}')">Editar</button>
+                <button class="del" onclick="deleteCharacter('${safeId}')">Remover</button>
+              </div>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      } catch (err) {
+        setSyncMessage(`Erro ao renderizar cards: ${err.message}`, 'error');
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderCharacters);
+    document.getElementById('statusFilter').addEventListener('change', renderCharacters);
+  </script>
+</body>
+</html>

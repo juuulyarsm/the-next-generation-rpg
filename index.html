@@ -34,7 +34,6 @@
     }
     .shell { max-width: 1020px; margin: 0 auto; }
 
-    /* Topbar editorial dark */
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
@@ -55,17 +54,21 @@
       padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: 0.18s ease;
     }
     .nav-pill:hover { color: #ffffff; background: var(--card); }
-    .nav-pill.active {
-      background: var(--yellow); color: #0b0b0e; border-color: var(--yellow);
-    }
+    .nav-pill.active { background: var(--yellow); color: #0b0b0e; border-color: var(--yellow); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .cta-pill {
       border: 1px solid var(--yellow); background: var(--crimson); color: #ffffff;
       font-family: var(--font-heading); font-weight: 700; font-size: 0.86rem;
-      padding: 9px 16px; border-radius: 999px; cursor: pointer;
+      padding: 9px 15px; border-radius: 999px; cursor: pointer;
     }
     .cta-pill:hover { background: var(--crimson-deep); }
+    .adm-pill {
+      border: 1px solid var(--yellow); background: var(--card); color: var(--yellow);
+      font-family: var(--font-heading); font-weight: 700; font-size: 0.84rem;
+      padding: 9px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .adm-pill.unlocked { background: #14532d; border-color: #86efac; color: #dcfce7; }
 
-    /* Hero banner card */
     .hero-card {
       position: relative; background: var(--surface); border-radius: 24px; overflow: hidden;
       border: 2px solid var(--yellow); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
@@ -101,10 +104,7 @@
       color: #ffffff; font-family: var(--font-heading); font-size: 0.76rem; padding: 5px 10px; border-radius: 999px;
     }
 
-    /* Hub grid */
-    .hub-grid {
-      display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; margin-bottom: 18px;
-    }
+    .hub-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; margin-bottom: 18px; }
     @media (max-width: 820px) { .hub-grid { grid-template-columns: 1fr; } }
     .panel {
       background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
@@ -157,7 +157,26 @@
       border-radius: 999px; padding: 6px 12px; font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
 
-    form { display: grid; gap: 10px; }
+    .adm-lock-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: rgba(225, 29, 46, 0.14); border: 1px solid rgba(245, 183, 0, 0.55);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .adm-lock-banner.unlocked { background: rgba(20, 83, 45, 0.35); border-color: #86efac; }
+    .adm-lock-copy strong { display: block; font-family: var(--font-heading); color: #ffffff; font-size: 0.96rem; }
+    .adm-lock-copy span { color: var(--muted); font-size: 0.85rem; }
+    .adm-lock-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-gold {
+      border: none; background: var(--yellow); color: #0b0b0e; border-radius: 999px;
+      padding: 9px 16px; font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .btn-ghost {
+      border: 1px solid var(--line); background: var(--bg); color: #ffffff; border-radius: 999px;
+      padding: 9px 14px; font-family: var(--font-heading); font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+
+    form { display: grid; gap: 10px; margin-top: 12px; }
+    form.locked { display: none; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
     input, select {
@@ -170,6 +189,7 @@
       background: var(--crimson); color: #ffffff; font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; cursor: pointer;
     }
     .btn-primary:hover { background: var(--crimson-deep); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .preview-wrap { display: flex; align-items: center; gap: 12px; }
     #imagePreview { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; border: 2px solid var(--yellow); display: none; }
 
@@ -230,6 +250,7 @@
       margin-top: 14px; width: 100%; padding: 11px; border: 1px solid var(--yellow); border-radius: 999px;
       background: var(--crimson); color: #ffffff; font-family: var(--font-heading); font-weight: 700; cursor: pointer;
     }
+    .auth-error { color: #fca5a5; font-size: 0.84rem; min-height: 18px; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -244,7 +265,10 @@
         <button type="button" class="nav-pill" data-tab="enredo" onclick="switchTab('enredo')">Enredo</button>
         <button type="button" class="nav-pill" data-tab="regras" onclick="switchTab('regras')">Regras</button>
       </div>
-      <button type="button" class="cta-pill" onclick="jumpToForm()">Cadastrar FC</button>
+      <div class="top-actions">
+        <button type="button" id="topAdmBtn" class="adm-pill" onclick="openAdmAuthModal()">Login ADM</button>
+        <button type="button" class="cta-pill" onclick="jumpToForm()">Cadastrar FC</button>
+      </div>
     </nav>
 
     <header class="hero-card">
@@ -336,7 +360,19 @@
           <button type="button" id="retrySyncBtn" class="sync-btn">Reconectar</button>
         </div>
         <h2 class="section-h2" id="formTitle">Cadastrar Personagem</h2>
-        <form id="charForm">
+
+        <div id="admLockBanner" class="adm-lock-banner">
+          <div class="adm-lock-copy">
+            <strong id="admLockTitle">Área restrita à administração</strong>
+            <span id="admLockDesc">Faça login com sua conta ADM no Firebase para cadastrar, editar ou remover.</span>
+          </div>
+          <div class="adm-lock-actions">
+            <button type="button" id="unlockAdmBtn" class="btn-gold" onclick="openAdmAuthModal()">Entrar como ADM</button>
+            <button type="button" id="lockAdmBtn" class="btn-ghost" onclick="logoutAdm()" style="display:none;">Sair</button>
+          </div>
+        </div>
+
+        <form id="charForm" class="locked">
           <input type="hidden" id="charId" />
           <input type="hidden" id="charImageData" />
           <div class="row">
@@ -344,7 +380,7 @@
             <input type="text" id="charFaceclaim" placeholder="Faceclaim (aparência usada) *" required />
           </div>
           <div class="row">
-            <input type="text" id="charPlayer" placeholder="Seu @ no Instagram *" required />
+            <input type="text" id="charPlayer" placeholder="@ do jogador no Instagram *" required />
             <select id="charCategory">
               <option value="Herói">Herói / Descendente</option>
               <option value="Vilão">Vilão</option>
@@ -422,6 +458,22 @@
     </div>
   </div>
 
+  <div id="admAuthModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admModalTitle">
+    <div class="modal-card">
+      <div class="modal-body">
+        <h3 id="admModalTitle">Login ADM</h3>
+        <p>Use o e-mail e a senha cadastrados no Firebase Authentication.</p>
+        <form id="admAuthForm" style="margin-top:12px;">
+          <input type="email" id="admEmailInput" placeholder="E-mail da staff *" autocomplete="username" required />
+          <input type="password" id="admPasswordInput" placeholder="Senha *" autocomplete="current-password" required />
+          <div id="admAuthError" class="auth-error"></div>
+          <button type="submit" id="admLoginSubmit" class="btn-primary">Entrar</button>
+        </form>
+        <button type="button" class="modal-close" onclick="closeAdmAuthModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     function switchTab(tabName) {
       document.querySelectorAll('.nav-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
@@ -435,6 +487,7 @@
       switchTab('faceclaims');
       const box = document.getElementById('cadastroBox');
       if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!window.isAdmAuthenticated) window.openAdmAuthModal();
     }
     function quickFilter(term) {
       switchTab('faceclaims');
@@ -442,12 +495,21 @@
       document.getElementById('searchInput').dispatchEvent(new Event('input'));
     }
     function closeCharModal() { document.getElementById('charModal').classList.remove('open'); }
-    document.addEventListener('click', e => { if (e.target && e.target.id === 'charModal') closeCharModal(); });
+    function closeAdmAuthModal() { document.getElementById('admAuthModal').classList.remove('open'); }
+    document.addEventListener('click', e => {
+      if (e.target && e.target.id === 'charModal') closeCharModal();
+      if (e.target && e.target.id === 'admAuthModal') closeAdmAuthModal();
+    });
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBlr1VJejH5ozT4gmEKeNK3i1SndsZLRgY",
@@ -458,19 +520,29 @@
       appId: "1:663782741903:web:addaa9530901afa2945dfa",
       measurementId: "G-X3CF72T9TX"
     };
+
     const defaultCharacters = [
       { id: 'adm-1', name: 'Vaga ADM #1', faceclaim: 'Hwang Hyunjin', player: 'Théo (@adm_theo)', category: 'ADM', status: 'Ocupado', image: '' },
       { id: 'adm-2', name: 'Vaga ADM #2', faceclaim: 'Jeon Jungkook', player: 'Lottus (@adm_lottus)', category: 'ADM', status: 'Ocupado', image: '' },
       { id: 'adm-3', name: 'Vaga ADM #3', faceclaim: 'Kim Taehyung', player: 'Dory (@adm_dory)', category: 'ADM', status: 'Ocupado', image: '' },
       { id: 'adm-4', name: 'Vaga ADM #4', faceclaim: 'Lee Félix', player: 'Charlie (@adm_charlie)', category: 'ADM', status: 'Ocupado', image: '' }
     ];
+
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
     const colRef = collection(db, 'tng_characters');
 
-    let characters = [], unsubscribeSnapshot = null, connectTimer = null;
-    const syncBar = document.getElementById('syncStatus'), syncText = document.getElementById('syncText');
-    const retrySyncBtn = document.getElementById('retrySyncBtn'), submitBtn = document.getElementById('submitBtn');
+    let characters = [];
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+    let connectTimer = null;
+    let seededOnce = false;
+
+    const syncBar = document.getElementById('syncStatus');
+    const syncText = document.getElementById('syncText');
+    const retrySyncBtn = document.getElementById('retrySyncBtn');
+    const submitBtn = document.getElementById('submitBtn');
 
     function setSyncMessage(msg, mode = 'warn') {
       syncText.textContent = msg;
@@ -478,14 +550,118 @@
       if (mode === 'error') syncBar.classList.add('error');
       if (mode === 'ok') syncBar.classList.add('ok');
     }
+
     function explainFirestoreError(err) {
       const code = err && err.code ? err.code : '';
-      if (code === 'permission-denied') return 'Permissão negada no Firestore (permission-denied). Libere leitura/escrita em tng_characters nas Regras do Firebase.';
+      if (code === 'permission-denied') {
+        return currentUser
+          ? 'Permissão negada (permission-denied): confira se seu e-mail está na lista das Regras do Firestore.'
+          : 'Permissão negada (permission-denied): apenas ADMs logados podem escrever em tng_characters.';
+      }
       if (code === 'unavailable') return 'Banco indisponível ou sem rede (unavailable). Clique em Reconectar.';
       return `Erro no Firestore (${code || err?.message || 'desconhecido'}).`;
     }
+
+    function explainAuthError(err) {
+      const code = err && err.code ? err.code : '';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'E-mail ou senha inválidos.';
+      }
+      if (code === 'auth/too-many-requests') return 'Muitas tentativas. Aguarde um pouco e tente de novo.';
+      if (code === 'auth/operation-not-allowed') return 'Ative E-mail/senha em Authentication > Método de login no Firebase.';
+      return `Falha no login (${code || err?.message || 'erro'}).`;
+    }
+
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function applyAuthUi() {
+      const unlocked = Boolean(currentUser);
+      window.isAdmAuthenticated = unlocked;
+
+      const form = document.getElementById('charForm');
+      const banner = document.getElementById('admLockBanner');
+      const title = document.getElementById('admLockTitle');
+      const desc = document.getElementById('admLockDesc');
+      const unlockBtn = document.getElementById('unlockAdmBtn');
+      const lockBtn = document.getElementById('lockAdmBtn');
+      const topBtn = document.getElementById('topAdmBtn');
+
+      form.classList.toggle('locked', !unlocked);
+      banner.classList.toggle('unlocked', unlocked);
+      unlockBtn.style.display = unlocked ? 'none' : 'inline-block';
+      lockBtn.style.display = unlocked ? 'inline-block' : 'none';
+      topBtn.classList.toggle('unlocked', unlocked);
+      topBtn.textContent = unlocked ? 'ADM Logado' : 'Login ADM';
+
+      if (unlocked) {
+        title.textContent = `Logado como ${currentUser.email}`;
+        desc.textContent = 'Você pode cadastrar, editar e remover faceclaims no Firestore.';
+      } else {
+        title.textContent = 'Área restrita à administração';
+        desc.textContent = 'Faça login com sua conta ADM no Firebase para cadastrar, editar ou remover.';
+        document.getElementById('charId').value = '';
+        document.getElementById('formTitle').textContent = 'Cadastrar Personagem';
+      }
+      renderCharacters();
+    }
+
+    window.openAdmAuthModal = () => {
+      if (currentUser) {
+        document.getElementById('cadastroBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      document.getElementById('admAuthError').textContent = '';
+      document.getElementById('admPasswordInput').value = '';
+      document.getElementById('admAuthModal').classList.add('open');
+      setTimeout(() => document.getElementById('admEmailInput').focus(), 40);
+    };
+
+    window.logoutAdm = async () => {
+      try { await signOut(auth); }
+      catch (err) { setSyncMessage(explainAuthError(err), 'error'); }
+    };
+
+    document.getElementById('admAuthForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('admEmailInput').value.trim();
+      const pwd = document.getElementById('admPasswordInput').value;
+      const btn = document.getElementById('admLoginSubmit');
+      const errEl = document.getElementById('admAuthError');
+      errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
+      try {
+        await signInWithEmailAndPassword(auth, email, pwd);
+        closeAdmAuthModal();
+      } catch (err) {
+        errEl.textContent = explainAuthError(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar';
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user || null;
+      applyAuthUi();
+      if (currentUser && characters.length === 0 && !seededOnce) {
+        seedDefaultsIfEmpty();
+      }
+    });
+
+    async function seedDefaultsIfEmpty() {
+      if (!currentUser || seededOnce) return;
+      seededOnce = true;
+      try {
+        const check = await getDocs(colRef);
+        if (check.empty) {
+          for (const item of defaultCharacters) await setDoc(doc(colRef, item.id), item);
+        }
+      } catch (err) {
+        setSyncMessage(explainFirestoreError(err), 'error');
+      }
     }
 
     function startFirestoreSync() {
@@ -495,18 +671,16 @@
       connectTimer = setTimeout(() => {
         if (!syncBar.classList.contains('ok')) setSyncMessage('Conexão demorando. Confira se o Firestore existe no Console e clique em Reconectar.', 'error');
       }, 9000);
-      unsubscribeSnapshot = onSnapshot(colRef, async (snapshot) => {
+      unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
         clearTimeout(connectTimer);
-        if (snapshot.empty) {
-          try {
-            const check = await getDocs(colRef);
-            if (check.empty) { for (const item of defaultCharacters) await setDoc(doc(colRef, item.id), item); return; }
-          } catch (seedErr) { setSyncMessage(explainFirestoreError(seedErr), 'error'); }
-        }
         characters = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (snapshot.empty && currentUser && !seededOnce) seedDefaultsIfEmpty();
         setSyncMessage(`Sincronizado em tempo real (${characters.length} personagem(ns) no banco).`, 'ok');
         renderCharacters();
-      }, err => { clearTimeout(connectTimer); setSyncMessage(explainFirestoreError(err), 'error'); });
+      }, err => {
+        clearTimeout(connectTimer);
+        setSyncMessage(explainFirestoreError(err), 'error');
+      });
     }
     retrySyncBtn.addEventListener('click', startFirestoreSync);
     startFirestoreSync();
@@ -541,11 +715,15 @@
 
     document.getElementById('charForm').addEventListener('submit', async event => {
       event.preventDefault();
+      if (!currentUser) { window.openAdmAuthModal(); return; }
       const existingId = document.getElementById('charId').value || null;
       const id = existingId || ('char-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
-      const name = document.getElementById('charName').value.trim(), faceclaim = document.getElementById('charFaceclaim').value.trim();
-      const player = document.getElementById('charPlayer').value.trim(), category = document.getElementById('charCategory').value;
-      const status = 'Ocupado', image = document.getElementById('charImageData').value;
+      const name = document.getElementById('charName').value.trim();
+      const faceclaim = document.getElementById('charFaceclaim').value.trim();
+      const player = document.getElementById('charPlayer').value.trim();
+      const category = document.getElementById('charCategory').value;
+      const status = 'Ocupado';
+      const image = document.getElementById('charImageData').value;
       if (isFaceclaimTaken(faceclaim, existingId)) { alert(`O faceclaim "${faceclaim}" já está ocupado!`); return; }
       submitBtn.disabled = true; submitBtn.textContent = 'Salvando...';
       try {
@@ -554,8 +732,13 @@
         document.getElementById('imagePreview').style.display = 'none'; document.getElementById('formTitle').textContent = 'Cadastrar Personagem';
         document.getElementById('searchInput').value = '';
         setSyncMessage(`Salvo no Firebase: ${name} (Ocupado).`, 'ok');
-      } catch (err) { const msg = explainFirestoreError(err); setSyncMessage(msg, 'error'); alert(msg); }
-      finally { submitBtn.disabled = false; submitBtn.textContent = 'Salvar Personagem'; }
+      } catch (err) {
+        const msg = explainFirestoreError(err);
+        setSyncMessage(msg, 'error');
+        alert(msg);
+      } finally {
+        submitBtn.disabled = false; submitBtn.textContent = 'Salvar Personagem';
+      }
     });
 
     window.openCharacterModal = id => {
@@ -571,6 +754,7 @@
       document.getElementById('charModal').classList.add('open');
     };
     window.editCharacter = id => {
+      if (!currentUser) { window.openAdmAuthModal(); return; }
       const char = characters.find(c => c.id === id); if (!char) return;
       jumpToForm();
       document.getElementById('charId').value = char.id; document.getElementById('charName').value = char.name || '';
@@ -582,9 +766,14 @@
       document.getElementById('formTitle').textContent = 'Editando: ' + char.name;
     };
     window.deleteCharacter = async id => {
+      if (!currentUser) { window.openAdmAuthModal(); return; }
       if (!confirm('Tem certeza que deseja remover este personagem?')) return;
-      try { await deleteDoc(doc(colRef, id)); setSyncMessage('Personagem removido do banco compartilhado.', 'ok'); }
-      catch (err) { setSyncMessage(explainFirestoreError(err), 'error'); }
+      try {
+        await deleteDoc(doc(colRef, id));
+        setSyncMessage('Personagem removido do banco compartilhado.', 'ok');
+      } catch (err) {
+        setSyncMessage(explainFirestoreError(err), 'error');
+      }
     };
 
     function renderCharacters() {
@@ -598,7 +787,10 @@
             const safeCategory = escapeHtml(char.category), safeId = escapeHtml(char.id);
             const initial = safeName.charAt(0).toUpperCase() || '?';
             const imgTag = char.image ? `<img src="${escapeHtml(char.image)}" alt="${safeName}" onerror="this.style.display='none'">` : `<div class="placeholder">${initial}</div>`;
-            card.innerHTML = `<div class="card-img" onclick="openCharacterModal('${safeId}')">${imgTag}<span class="status-badge">Ocupado</span></div><div class="card-info"><h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3><p><strong>Faceclaim:</strong> ${safeFaceclaim}</p><p><strong>Jogador:</strong> ${safePlayer}</p><p><strong>Categoria:</strong> ${safeCategory}</p><div class="card-actions"><button onclick="editCharacter('${safeId}')">Editar</button><button class="del" onclick="deleteCharacter('${safeId}')">Remover</button></div></div>`;
+            const actionsHtml = currentUser
+              ? `<div class="card-actions"><button onclick="editCharacter('${safeId}')">Editar</button><button class="del" onclick="deleteCharacter('${safeId}')">Remover</button></div>`
+              : `<div class="card-actions"><button onclick="openAdmAuthModal()">Login ADM p/ editar</button></div>`;
+            card.innerHTML = `<div class="card-img" onclick="openCharacterModal('${safeId}')">${imgTag}<span class="status-badge">Ocupado</span></div><div class="card-info"><h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3><p><strong>Faceclaim:</strong> ${safeFaceclaim}</p><p><strong>Jogador:</strong> ${safePlayer}</p><p><strong>Categoria:</strong> ${safeCategory}</p>${actionsHtml}</div>`;
             listEl.appendChild(card);
           });
       } catch (err) { setSyncMessage(`Erro ao renderizar cards: ${err.message}`, 'error'); }

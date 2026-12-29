@@ -73,6 +73,7 @@
     .card-actions button.del { color: #ff6b6b; }
     .sync-status { font-size: 0.84rem; color: #ffe082; margin-bottom: 10px; word-break: break-word; }
     .sync-status.error { color: #ff7b7b; font-weight: 600; }
+    .sync-status.ok { color: #7ef29d; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -133,5 +134,242 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
-      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBlr1VJejH5ozT4gmEKeNK3i1SndsZLRgY",
+      authDomain: "the-next-generation-rpg.firebaseapp.com",
+      projectId: "the-next-generation-rpg",
+      storageBucket: "the-next-generation-rpg.firebasestorage.app",
+      messagingSenderId: "663782741903",
+      appId: "1:663782741903:web:addaa9530901afa2945dfa",
+      measurementId: "G-X3CF72T9TX"
+    };
+
+    const defaultCharacters = [
+      { id: 'adm-1', name: 'Théo', faceclaim: 'Hwang Hyunjin', player: '@adm_theo', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-2', name: 'Ariel', faceclaim: 'Jeon Jungkook', player: '@adm_ariel', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-3', name: 'Dory', faceclaim: 'Kim Taehyung', player: '@adm_dory', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-4', name: 'Charlie', faceclaim: 'Lee Félix', player: '@adm_charlie', category: 'ADM', status: 'Ocupado', image: '' }
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colRef = collection(db, 'tng_characters');
+
+    let characters = [];
+    let seedAttempted = false;
+
+    const syncEl = document.getElementById('syncStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function setSyncMessage(msg, mode = 'warn') {
+      syncEl.textContent = msg;
+      syncEl.classList.remove('error', 'ok');
+      if (mode === 'error') syncEl.classList.add('error');
+      if (mode === 'ok') syncEl.classList.add('ok');
     }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function seedOnceIfCollectionEmpty() {
+      if (seedAttempted) return;
+      seedAttempted = true;
+      try {
+        const snap = await getDocs(colRef);
+        if (snap.empty) {
+          for (const item of defaultCharacters) {
+            await setDoc(doc(colRef, item.id), item);
+          }
+        }
+      } catch (err) {
+        setSyncMessage(`Firestore bloqueou leitura/escrita inicial (${err.code || err.message}). Veja as Regras.`, 'error');
+      }
+    }
+
+    onSnapshot(colRef, (snapshot) => {
+      characters = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      setSyncMessage(`Sincronizado em tempo real (${characters.length} personagem(ns) no banco).`, 'ok');
+      renderCharacters();
+    }, (err) => {
+      setSyncMessage(`Erro ao ler Firestore (${err.code || err.message}). Confira as Regras do banco.`, 'error');
+    });
+
+    seedOnceIfCollectionEmpty();
+
+    function isFaceclaimTaken(faceclaimName, excludeId = null) {
+      const normalized = faceclaimName.trim().toLowerCase();
+      return characters.some(c => c.id !== excludeId && (c.faceclaim || '').trim().toLowerCase() === normalized);
+    }
+
+    function syncImageUrl(url) {
+      const val = url.trim();
+      document.getElementById('charImageData').value = val;
+      const preview = document.getElementById('imagePreview');
+      if (val) { preview.src = val; preview.style.display = 'block'; }
+      else { preview.style.display = 'none'; }
+    }
+
+    document.getElementById('charImageUrl').addEventListener('input', (e) => syncImageUrl(e.target.value));
+
+    document.getElementById('charImageFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxWidth = 360;
+          const scale = Math.min(maxWidth / img.width, 1);
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedData = canvas.toDataURL('image/jpeg', 0.62);
+          if (compressedData.length > 750000) {
+            alert('Imagem muito grande. Use um link (URL) de imagem.');
+            return;
+          }
+          document.getElementById('charImageData').value = compressedData;
+          document.getElementById('charImageUrl').value = '';
+          const preview = document.getElementById('imagePreview');
+          preview.src = compressedData;
+          preview.style.display = 'block';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('charForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const existingId = document.getElementById('charId').value || null;
+      const id = existingId || ('char-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
+      const name = document.getElementById('charName').value.trim();
+      const faceclaim = document.getElementById('charFaceclaim').value.trim();
+      const player = document.getElementById('charPlayer').value.trim();
+      const category = document.getElementById('charCategory').value;
+      const status = document.getElementById('charStatus').value;
+      const image = document.getElementById('charImageData').value;
+
+      if (isFaceclaimTaken(faceclaim, existingId)) {
+        alert(`O faceclaim "${faceclaim}" já está ocupado ou reservado!`);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Salvando...';
+
+      try {
+        await setDoc(doc(colRef, id), { id, name, faceclaim, player, category, status, image });
+        event.target.reset();
+        document.getElementById('charId').value = '';
+        document.getElementById('charImageData').value = '';
+        document.getElementById('imagePreview').style.display = 'none';
+        document.getElementById('formTitle').textContent = 'Cadastrar / Reservar Personagem';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('statusFilter').value = 'Todos';
+        setSyncMessage(`Salvo no Firebase: ${name} (${status}).`, 'ok');
+      } catch (err) {
+        setSyncMessage(`Falha ao salvar (${err.code || err.message}). Verifique as Regras do Firestore.`, 'error');
+        alert(`Erro ao salvar: ${err.code || err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Salvar Personagem';
+      }
+    });
+
+    window.editCharacter = (id) => {
+      const char = characters.find(c => c.id === id);
+      if (!char) return;
+      document.getElementById('charId').value = char.id;
+      document.getElementById('charName').value = char.name || '';
+      document.getElementById('charFaceclaim').value = char.faceclaim || '';
+      document.getElementById('charPlayer').value = char.player || '';
+      document.getElementById('charCategory').value = char.category || 'Herói';
+      document.getElementById('charStatus').value = char.status || 'Ocupado';
+      document.getElementById('charImageData').value = char.image || '';
+      document.getElementById('charImageUrl').value = (char.image || '').startsWith('http') ? char.image : '';
+      const preview = document.getElementById('imagePreview');
+      if (char.image) { preview.src = char.image; preview.style.display = 'block'; }
+      else { preview.style.display = 'none'; }
+      document.getElementById('formTitle').textContent = 'Editando: ' + char.name;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteCharacter = async (id) => {
+      if (!confirm('Tem certeza que deseja remover este personagem?')) return;
+      try {
+        await deleteDoc(doc(colRef, id));
+        setSyncMessage('Personagem removido do banco compartilhado.', 'ok');
+      } catch (err) {
+        setSyncMessage(`Erro ao remover (${err.code || err.message}).`, 'error');
+      }
+    };
+
+    function renderCharacters() {
+      try {
+        const q = document.getElementById('searchInput').value.toLowerCase();
+        const st = document.getElementById('statusFilter').value;
+        const listEl = document.getElementById('characterList');
+        listEl.innerHTML = '';
+
+        const filtered = characters.filter(char => {
+          const matchesSearch =
+            (char.name || '').toLowerCase().includes(q) ||
+            (char.faceclaim || '').toLowerCase().includes(q) ||
+            (char.player || '').toLowerCase().includes(q);
+          const matchesStatus = st === 'Todos' || char.status === st;
+          return matchesSearch && matchesStatus;
+        });
+
+        filtered.forEach(char => {
+          const card = document.createElement('div');
+          card.className = 'character-card';
+          const safeName = escapeHtml(char.name);
+          const safeFaceclaim = escapeHtml(char.faceclaim);
+          const safePlayer = escapeHtml(char.player);
+          const safeCategory = escapeHtml(char.category);
+          const safeStatus = escapeHtml(char.status || 'Ocupado');
+          const safeId = escapeHtml(char.id);
+          const initial = safeName.charAt(0).toUpperCase() || '?';
+          const imgTag = char.image
+            ? `<img src="${escapeHtml(char.image)}" alt="${safeName}" onerror="this.style.display='none'">`
+            : `<div class="placeholder">${initial}</div>`;
+
+          card.innerHTML = `
+            <div class="card-img">
+              ${imgTag}
+              <span class="status-badge ${safeStatus.toLowerCase()}">${safeStatus}</span>
+            </div>
+            <div class="card-info">
+              <h3>${safeName}</h3>
+              <p><strong>Faceclaim:</strong> ${safeFaceclaim}</p>
+              <p><strong>Jogador:</strong> ${safePlayer}</p>
+              <p><strong>Categoria:</strong> ${safeCategory}</p>
+              <div class="card-actions">
+                <button onclick="editCharacter('${safeId}')">Editar</button>
+                <button class="del" onclick="deleteCharacter('${safeId}')">Remover</button>
+              </div>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      } catch (err) {
+        setSyncMessage(`Erro ao renderizar cards: ${err.message}`, 'error');
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderCharacters);
+    document.getElementById('statusFilter').addEventListener('change', renderCharacters);
+  </script>
+</body>
+</html>

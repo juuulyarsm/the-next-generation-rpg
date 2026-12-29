@@ -40,7 +40,8 @@
       background: var(--accent); color: #fff; border: none;
       font-weight: 700; cursor: pointer; padding: 12px;
     }
-    button.primary:hover { background: #b91c1c; }
+    button.primary:hover:not(:disabled) { background: #b91c1c; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .preview-wrap { display: flex; align-items: center; gap: 12px; }
     #imagePreview {
       width: 60px; height: 60px; object-fit: cover; border-radius: 8px;
@@ -70,7 +71,8 @@
     .card-actions { display: flex; gap: 6px; margin-top: 10px; }
     .card-actions button { padding: 6px; font-size: 0.8rem; cursor: pointer; background: #262630; border: 1px solid var(--border); }
     .card-actions button.del { color: #ff6b6b; }
-    .sync-status { font-size: 0.82rem; color: #ffe082; margin-bottom: 10px; }
+    .sync-status { font-size: 0.84rem; color: #ffe082; margin-bottom: 10px; word-break: break-word; }
+    .sync-status.error { color: #ff7b7b; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -110,7 +112,7 @@
           <img id="imagePreview" alt="Pré-visualização" />
           <input type="url" id="charImageUrl" placeholder="Ou cole o link (URL) da imagem aqui" />
         </div>
-        <button type="submit" class="primary">Salvar Personagem</button>
+        <button type="submit" id="submitBtn" class="primary">Salvar Personagem</button>
       </form>
     </div>
 
@@ -131,4 +133,5 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
-      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
+    }

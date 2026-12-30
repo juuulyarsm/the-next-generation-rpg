@@ -381,19 +381,22 @@
           </div>
           <div class="row">
             <input type="text" id="charPlayer" placeholder="@ do jogador no Instagram *" required />
+            <input type="text" id="charKinship" placeholder="Parentesco (ex.: Filho de Peter Parker, Filha de Stark)" />
+          </div>
+          <div class="row">
             <select id="charCategory">
               <option value="Herói">Herói / Descendente</option>
               <option value="Vilão">Vilão</option>
               <option value="Neutro">Neutro / Outro Universo</option>
               <option value="ADM">ADM</option>
             </select>
+            <input type="url" id="charImageUrl" placeholder="Link (URL) da imagem" />
           </div>
           <div class="row">
             <input type="file" id="charImageFile" accept="image/*" />
-            <input type="url" id="charImageUrl" placeholder="Ou cole o link (URL) da imagem aqui" />
-          </div>
-          <div class="preview-wrap">
-            <img id="imagePreview" alt="Pré-visualização" />
+            <div class="preview-wrap">
+              <img id="imagePreview" alt="Pré-visualização" />
+            </div>
           </div>
           <button type="submit" id="submitBtn" class="btn-primary">Salvar Personagem</button>
         </form>
@@ -404,7 +407,7 @@
           <h2 class="section-h2" style="margin:0;">Personagens em Uso</h2>
         </div>
         <div class="filters">
-          <input type="text" id="searchInput" placeholder="Buscar por nome, faceclaim, categoria ou @..." />
+          <input type="text" id="searchInput" placeholder="Buscar por nome, faceclaim, parentesco, categoria ou @..." />
         </div>
         <div id="characterList" class="grid"></div>
       </div>
@@ -450,6 +453,7 @@
       <div class="modal-body">
         <h3 id="modalName"></h3>
         <p><strong>Faceclaim:</strong> <span id="modalFaceclaim"></span></p>
+        <p><strong>Parentesco:</strong> <span id="modalKinship"></span></p>
         <p><strong>Jogador:</strong> <span id="modalPlayer"></span></p>
         <p><strong>Categoria:</strong> <span id="modalCategory"></span></p>
         <p><strong>Status:</strong> <span id="modalStatus"></span></p>
@@ -522,10 +526,10 @@
     };
 
     const defaultCharacters = [
-      { id: 'adm-1', name: 'Vaga ADM #1', faceclaim: 'Hwang Hyunjin', player: 'Théo (@adm_theo)', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-2', name: 'Vaga ADM #2', faceclaim: 'Jeon Jungkook', player: 'Lottus (@adm_lottus)', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-3', name: 'Vaga ADM #3', faceclaim: 'Kim Taehyung', player: 'Dory (@adm_dory)', category: 'ADM', status: 'Ocupado', image: '' },
-      { id: 'adm-4', name: 'Vaga ADM #4', faceclaim: 'Lee Félix', player: 'Charlie (@adm_charlie)', category: 'ADM', status: 'Ocupado', image: '' }
+      { id: 'adm-1', name: 'Vaga ADM #1', faceclaim: 'Hwang Hyunjin', kinship: 'Staff / ADM', player: 'Théo (@adm_theo)', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-2', name: 'Vaga ADM #2', faceclaim: 'Jeon Jungkook', kinship: 'Staff / ADM', player: 'Lottus (@adm_lottus)', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-3', name: 'Vaga ADM #3', faceclaim: 'Kim Taehyung', kinship: 'Staff / ADM', player: 'Dory (@adm_dory)', category: 'ADM', status: 'Ocupado', image: '' },
+      { id: 'adm-4', name: 'Vaga ADM #4', faceclaim: 'Lee Félix', kinship: 'Staff / ADM', player: 'Charlie (@adm_charlie)', category: 'ADM', status: 'Ocupado', image: '' }
     ];
 
     const app = initializeApp(firebaseConfig);
@@ -720,6 +724,7 @@
       const id = existingId || ('char-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
       const name = document.getElementById('charName').value.trim();
       const faceclaim = document.getElementById('charFaceclaim').value.trim();
+      const kinship = document.getElementById('charKinship').value.trim();
       const player = document.getElementById('charPlayer').value.trim();
       const category = document.getElementById('charCategory').value;
       const status = 'Ocupado';
@@ -727,7 +732,7 @@
       if (isFaceclaimTaken(faceclaim, existingId)) { alert(`O faceclaim "${faceclaim}" já está ocupado!`); return; }
       submitBtn.disabled = true; submitBtn.textContent = 'Salvando...';
       try {
-        await setDoc(doc(colRef, id), { id, name, faceclaim, player, category, status, image });
+        await setDoc(doc(colRef, id), { id, name, faceclaim, kinship, player, category, status, image });
         event.target.reset(); document.getElementById('charId').value = ''; document.getElementById('charImageData').value = '';
         document.getElementById('imagePreview').style.display = 'none'; document.getElementById('formTitle').textContent = 'Cadastrar Personagem';
         document.getElementById('searchInput').value = '';
@@ -748,6 +753,7 @@
       if (char.image) { img.src = char.image; img.alt = char.name || ''; img.style.display = 'block'; } else img.style.display = 'none';
       document.getElementById('modalName').textContent = char.name || '';
       document.getElementById('modalFaceclaim').textContent = char.faceclaim || '';
+      document.getElementById('modalKinship').textContent = char.kinship || 'Não informado';
       document.getElementById('modalPlayer').textContent = char.player || '';
       document.getElementById('modalCategory').textContent = char.category || '';
       document.getElementById('modalStatus').textContent = 'Ocupado';
@@ -758,7 +764,8 @@
       const char = characters.find(c => c.id === id); if (!char) return;
       jumpToForm();
       document.getElementById('charId').value = char.id; document.getElementById('charName').value = char.name || '';
-      document.getElementById('charFaceclaim').value = char.faceclaim || ''; document.getElementById('charPlayer').value = char.player || '';
+      document.getElementById('charFaceclaim').value = char.faceclaim || ''; document.getElementById('charKinship').value = char.kinship || '';
+      document.getElementById('charPlayer').value = char.player || '';
       document.getElementById('charCategory').value = char.category || 'Herói';
       document.getElementById('charImageData').value = char.image || '';
       document.getElementById('charImageUrl').value = (char.image || '').startsWith('http') ? char.image : '';
@@ -780,17 +787,24 @@
       try {
         const q = document.getElementById('searchInput').value.toLowerCase();
         const listEl = document.getElementById('characterList'); listEl.innerHTML = '';
-        characters.filter(c => (c.name || '').toLowerCase().includes(q) || (c.faceclaim || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q) || (c.player || '').toLowerCase().includes(q))
+        characters.filter(c =>
+          (c.name || '').toLowerCase().includes(q) ||
+          (c.faceclaim || '').toLowerCase().includes(q) ||
+          (c.kinship || '').toLowerCase().includes(q) ||
+          (c.category || '').toLowerCase().includes(q) ||
+          (c.player || '').toLowerCase().includes(q)
+        )
           .forEach(char => {
             const card = document.createElement('div'); card.className = 'character-card';
             const safeName = escapeHtml(char.name), safeFaceclaim = escapeHtml(char.faceclaim), safePlayer = escapeHtml(char.player);
-            const safeCategory = escapeHtml(char.category), safeId = escapeHtml(char.id);
+            const safeKinship = escapeHtml(char.kinship || ''), safeCategory = escapeHtml(char.category), safeId = escapeHtml(char.id);
             const initial = safeName.charAt(0).toUpperCase() || '?';
             const imgTag = char.image ? `<img src="${escapeHtml(char.image)}" alt="${safeName}" onerror="this.style.display='none'">` : `<div class="placeholder">${initial}</div>`;
+            const kinshipLine = safeKinship ? `<p><strong>Parentesco:</strong> ${safeKinship}</p>` : '';
             const actionsHtml = currentUser
               ? `<div class="card-actions"><button onclick="editCharacter('${safeId}')">Editar</button><button class="del" onclick="deleteCharacter('${safeId}')">Remover</button></div>`
               : `<div class="card-actions"><button onclick="openAdmAuthModal()">Login ADM p/ editar</button></div>`;
-            card.innerHTML = `<div class="card-img" onclick="openCharacterModal('${safeId}')">${imgTag}<span class="status-badge">Ocupado</span></div><div class="card-info"><h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3><p><strong>Faceclaim:</strong> ${safeFaceclaim}</p><p><strong>Jogador:</strong> ${safePlayer}</p><p><strong>Categoria:</strong> ${safeCategory}</p>${actionsHtml}</div>`;
+            card.innerHTML = `<div class="card-img" onclick="openCharacterModal('${safeId}')">${imgTag}<span class="status-badge">Ocupado</span></div><div class="card-info"><h3 onclick="openCharacterModal('${safeId}')">${safeName}</h3><p><strong>Faceclaim:</strong> ${safeFaceclaim}</p>${kinshipLine}<p><strong>Jogador:</strong> ${safePlayer}</p><p><strong>Categoria:</strong> ${safeCategory}</p>${actionsHtml}</div>`;
             listEl.appendChild(card);
           });
       } catch (err) { setSyncMessage(`Erro ao renderizar cards: ${err.message}`, 'error'); }
